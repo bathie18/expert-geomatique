@@ -17,7 +17,7 @@ export const identity = {
   ],
   pitch:
     "J'aide les collectivités, les services de secours et les organisations à transformer leurs données géographiques en décisions : bases de données spatiales, WebSIG, observatoires, cartographie de crise et gouvernance de la donnée.",
-  location: 'Dijon, France · Dakar, Sénégal',
+  location: 'Dijon, France · Interventions en France et à l’international',
   values: ['Dynamisme', 'Rigueur', "Esprit d'équipe"],
   motto: 'Convaincre par la démonstration',
 }
@@ -26,18 +26,18 @@ export const stats = [
   { value: 10, suffix: '+', label: "années d'expérience en SIG" },
   { value: 10, suffix: '+', label: 'années à la tête du service SIG d’un SDIS' },
   { value: 3, suffix: '', label: 'pôles : technique, conseil, formation' },
-  { value: 2022, suffix: '', label: 'cofondation du CEGIT', raw: true },
+  { value: 'FR · INT', suffix: '', label: 'missions en France et à l’international', raw: true },
 ]
 
 export const about = {
   paragraphs: [
     "Diplômé en géomatique et ingénierie territoriale, j'ai exercé plus de dix ans comme ingénieur géomaticien et développeur territorial : services d'incendie et de secours, agence d'urbanisme, conseil départemental et institut de recherche.",
     "J'ai notamment dirigé pendant plus de dix ans le service SIG de services départementaux d'incendie et de secours (SDIS) : cartographie de crise, inondations, accidentologie routière, sécurisation de manifestations publiques et d'événements d'envergure, gestion de données stratégiques.",
-    "Aujourd'hui consultant indépendant, j'accompagne les acteurs publics et privés sur la gouvernance des données et les solutions géospatiales d'aide à la décision, en privilégiant les technologies open source. Je suis également formateur (GRETA 89, Université de Bourgogne Europe) et cofondateur du CEGIT, un centre d'expertise porté par des ingénieurs africains de la diaspora.",
+    "Aujourd'hui consultant indépendant, j'accompagne les acteurs publics et privés sur la gouvernance des données et les solutions géospatiales d'aide à la décision, en privilégiant les technologies open source. Je suis également formateur SIG au GRETA 89 et à l'Université de Bourgogne Europe.",
   ],
   highlights: [
     'Chef de service SIG en SDIS pendant plus de 10 ans',
-    'Cofondateur du CEGIT (Sénégal)',
+    'Missions en France et à l’international',
     'Formateur GRETA 89 et UBE',
     'Ambassadeur de l’espace (CNES)',
   ],
@@ -94,53 +94,54 @@ export const services = [
   },
 ]
 
-// Catégories utilisées pour filtrer les projets
-export const projectCategories = ['Tous', 'WebSIG', 'Observatoire', 'Décision', 'Formation']
+// Réalisations par domaine d'expertise (filtrables)
+export const projectsIntro =
+  "De nombreux projets, en France et à l'international, ont été menés grâce à mon expertise dans les domaines de la data, des géodonnées, de leur gouvernance et de l'optimisation des performances."
+
+export const projectCategories = ['Tous', 'Data & gouvernance', 'Géodonnées', 'Performance', 'Formation']
 
 export const projects = [
   {
-    title: 'CegitMap',
-    category: 'WebSIG',
-    text: "Plateforme WebSIG du CEGIT basée sur QWC2 : thèmes cartographiques, emprise Sénégal et socle d'une suite de modules métiers.",
-    tags: ['QWC2', 'QGIS Server', 'PostGIS'],
-    link: 'https://demo-cmap.cegitgroup.com',
+    title: 'Gouvernance des géodonnées',
+    category: 'Data & gouvernance',
+    text: 'Structuration des données, référentiels partagés, règles de qualité et de mise à jour : faire de la donnée géographique un actif fiable et maîtrisé.',
+    tags: ['Référentiels', 'Qualité', 'Catalogage'],
   },
   {
-    title: 'Yoon Wu Wóor',
-    category: 'Observatoire',
-    text: 'Prototype d’observatoire de la sécurité routière au Sénégal, inspiré de l’ONISR : cartographie de l’accidentalité et indicateurs.',
-    tags: ['Accidentologie', 'Dataviz', 'Open data'],
-    link: 'https://github.com/bathie18/yoonwuwoor',
+    title: 'Observatoires et tableaux de bord',
+    category: 'Data & gouvernance',
+    text: "Indicateurs territoriaux, cartographie thématique et tableaux de bord pour suivre l'action publique et éclairer la décision.",
+    tags: ['Indicateurs', 'Dataviz', 'Aide à la décision'],
   },
   {
-    title: 'Parlons de nos Territoires',
-    category: 'Observatoire',
-    text: 'Plateforme de valorisation des données territoriales du Sénégal, pour rendre la donnée accessible aux citoyens et aux élus.',
-    tags: ['Données territoriales', 'Web', 'Sénégal'],
+    title: 'Cartographie opérationnelle et de crise',
+    category: 'Géodonnées',
+    text: 'Plus de dix ans en SDIS : inondations, accidents de la route, manifestations publiques et grands événements, cartographie d’aide au commandement.',
+    tags: ['Gestion de crise', 'Secours', 'Atlas'],
   },
   {
-    title: 'Suite de modules métiers QWC',
-    category: 'WebSIG',
-    text: 'Modules thématiques pour le WebSIG : santé, patrimoine bâti, carte scolaire, environnement, cadastre, urbanisme.',
-    tags: ['QWC2', 'Plugins', 'Open source'],
+    title: 'Bases de données et infrastructures géographiques',
+    category: 'Géodonnées',
+    text: 'Conception et administration de bases spatiales, diffusion des données via des services standardisés et des infrastructures de données géographiques.',
+    tags: ['PostGIS', 'Flux OGC', 'IDG'],
   },
   {
-    title: 'CivicScope & PoliScope',
-    category: 'Décision',
-    text: 'Solutions cartocentrées pour suivre le cycle électoral, analyser les résultats et éclairer la stratégie territoriale.',
-    tags: ['Géostatistique', 'Tableaux de bord'],
+    title: 'Géocodage et adressage',
+    category: 'Géodonnées',
+    text: 'Fiabilisation des adresses et géocodage de fichiers métiers, avec des solutions éditeurs comme open source.',
+    tags: ['Adresses', 'Precisely', 'Open source'],
   },
   {
-    title: 'C-Health',
-    category: 'Décision',
-    text: 'Plateforme cartocentrée de pilotage de l’offre de soins : couverture, accessibilité et équipements de santé.',
-    tags: ['Santé', 'Accessibilité', 'Aide à la décision'],
+    title: 'Migration et déploiement de WebSIG',
+    category: 'Performance',
+    text: 'Passage du SIG bureautique au web : applications cartographiques accessibles aux équipes métiers et aux décideurs.',
+    tags: ['QWC2', 'Lizmap', 'QGIS Server'],
   },
   {
-    title: 'SenTerritoires',
-    category: 'Observatoire',
-    text: 'Socle de données territoriales du Sénégal sous QGIS, réutilisable par les communes pour leurs projets cartographiques.',
-    tags: ['QGIS', 'Référentiels', 'Collectivités'],
+    title: 'Automatisation et optimisation des traitements',
+    category: 'Performance',
+    text: 'Chaînes ETL et scripts automatisés pour fiabiliser les mises à jour, réduire les tâches manuelles et accélérer la production.',
+    tags: ['ETL', 'PyQGIS', 'FME'],
   },
   {
     title: 'Acculturation à la donnée — élus et décideurs',
@@ -149,10 +150,10 @@ export const projects = [
     tags: ['Gouvernance', 'Open data', 'Élus'],
   },
   {
-    title: 'Cartographie opérationnelle en SDIS',
-    category: 'Décision',
-    text: 'Plus de dix ans de cartographie de crise : inondations, accidents de la route, manifestations publiques et grands événements.',
-    tags: ['Gestion de crise', 'Secours', 'Atlas'],
+    title: 'Formations SIG',
+    category: 'Formation',
+    text: 'Formations aux SIG et à l’analyse spatiale au GRETA 89 et à l’Université de Bourgogne Europe.',
+    tags: ['QGIS', 'MapInfo', 'Analyse spatiale'],
   },
 ]
 
@@ -162,12 +163,6 @@ export const experiences = [
     title: 'Consultant SIG & géodonnées',
     org: 'Expert Géomatique Conseils (EGC) — CAE Bourgogne',
     text: 'Missions de conseil, de réalisation technique et de formation auprès de collectivités, d’entreprises et d’organismes publics.',
-  },
-  {
-    period: 'Depuis 2022',
-    title: 'Cofondateur',
-    org: 'CEGIT — Centre d’Expertise en Géomatique et Ingénierie Territoriale',
-    text: 'Structure immatriculée au Sénégal, tournée vers le continent africain : plateformes cartographiques, API et accompagnement.',
   },
   {
     period: 'En parallèle',
@@ -219,14 +214,11 @@ export const places = [
   { name: 'Dijon', coords: [47.322, 5.041], text: 'Base en France · formations UBE · missions en Bourgogne-Franche-Comté' },
   { name: 'Auxerre', coords: [47.798, 3.567], text: 'Formations GRETA 89' },
   { name: 'Besançon', coords: [47.238, 6.024], text: 'Conférences et interventions' },
-  { name: 'Paris', coords: [48.857, 2.352], text: 'Forum économique de la diaspora sénégalaise (CEGIT)' },
-  { name: 'Dakar', coords: [14.716, -17.467], text: 'CEGIT · plateformes cartographiques pour le Sénégal' },
-  { name: 'Louga', coords: [15.619, -16.226], text: 'Données territoriales pour les communes' },
+  { name: 'Paris', coords: [48.857, 2.352], text: 'Forums et rencontres professionnelles' },
 ]
 
 export const gallery = [
   { src: 'conference.webp', caption: 'Conférence — prise de parole sur la donnée et les territoires' },
-  { position: 'top', src: 'forum-price.webp', caption: 'Forum économique PRICE, Mairie de Paris 15 — stand CEGIT' },
   { src: 'carrefour-eau.webp', caption: 'Carrefour des gestions durables de l’eau — 5ᵉ édition' },
   { src: 'bureau.webp', caption: 'Au quotidien : conception et administration de SIG' },
   { src: 'terrain-defense.webp', caption: 'Cartographie opérationnelle sur le terrain' },
@@ -239,5 +231,4 @@ export const contact = {
   phone: '', // TODO : votre numéro
   linkedin: '', // TODO : URL de votre profil LinkedIn
   github: 'https://github.com/bathie18',
-  website: 'https://cegitgroup.com',
 }

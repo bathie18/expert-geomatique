@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  identity, stats, about, profiles, services, projects, projectCategories,
+  identity, stats, about, profiles, services, projects, projectCategories, projectsIntro,
   experiences, skills, gallery, contact,
 } from '../data/profile'
 import { Icon, Reveal, Counter, SectionHead, asset } from './ui'
@@ -8,7 +8,7 @@ import InterventionMap from './InterventionMap'
 
 /* ───────── En-tête ───────── */
 const NAV = [
-  ['apropos', 'À propos'], ['expertises', 'Expertises'], ['projets', 'Projets'],
+  ['apropos', 'À propos'], ['expertises', 'Expertises'], ['projets', 'Réalisations'],
   ['parcours', 'Parcours'], ['galerie', 'En images'], ['contact', 'Contact'],
 ]
 
@@ -176,8 +176,7 @@ export function Projects() {
   return (
     <section className="section" id="projets">
       <div className="container">
-        <SectionHead kicker="Projets" title="Réalisations et solutions"
-          text="Plateformes, observatoires, outils d'aide à la décision et formations : une sélection de travaux." />
+        <SectionHead kicker="Réalisations" title="Des projets en France et à l'international" text={projectsIntro} />
         <div className="filters" role="tablist">
           {projectCategories.map((c) => (
             <button key={c} role="tab" aria-selected={cat === c}
@@ -290,8 +289,7 @@ export function Contact() {
     contact.phone && { icon: 'phone', label: contact.phone, href: `tel:${contact.phone.replace(/\s/g, '')}` },
     contact.linkedin && { icon: 'link', label: 'LinkedIn', href: contact.linkedin },
     contact.github && { icon: 'github', label: 'GitHub', href: contact.github },
-    contact.website && { icon: 'globe', label: 'cegitgroup.com', href: contact.website },
-  ].filter(Boolean)
+      ].filter(Boolean)
 
   const [form, setForm] = useState({ name: '', subject: '', message: '' })
   const send = (e) => {
