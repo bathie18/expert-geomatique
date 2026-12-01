@@ -3,7 +3,7 @@
 Ingénieur Géomaticien · Consultant en SIG, données et ingénierie territoriale
 Expert en géointelligence décisionnelle et cartographie opérationnelle.
 
-🌐 **https://bathie18.github.io/portfolio/**
+🌐 **https://expert-geomatique.fr**
 
 ## Stack
 - [Vite](https://vite.dev) + React 19
@@ -29,9 +29,10 @@ Modifier un fichier directement sur GitHub (icône ✏️) puis valider : le sit
 ## Développement local
 ```bash
 npm install
-npm run dev      # http://localhost:5173/portfolio/
+npm run dev      # http://localhost:5173/
 npm run build    # génère dist/
 ```
 
-## Première mise en ligne
-Settings → Pages → **Source : GitHub Actions**.
+## Mise en ligne
+Settings → Pages → **Source : GitHub Actions**, domaine personnalisé `expert-geomatique.fr` (fichier `public/CNAME`).
+DNS (OVH) : 4 enregistrements A vers 185.199.108-111.153 et CNAME `www` → `bathie18.github.io.`
