@@ -5,6 +5,7 @@ import Home from './pages/Home'
 
 const Demos = lazy(() => import('./pages/Demos'))
 const Academie = lazy(() => import('./pages/Academie'))
+const Parcours = lazy(() => import('./pages/Parcours'))
 
 const initialTheme = () => {
   try {
@@ -47,6 +48,7 @@ export default function App() {
           <Routes>
             <Route path="/demonstrateurs" element={<Demos />} />
             <Route path="/sig-academie" element={<Academie />} />
+            <Route path="/parcours" element={<Parcours />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>

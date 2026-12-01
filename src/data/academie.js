@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 //  SIG Académie — catalogue des formations.
-//  Durées indicatives : à ajuster. Toutes les formations sont
-//  adaptables (intra / inter, présentiel / distanciel).
+//  Durées reprises du catalogue EGC quand elles existent, sinon
+//  indicatives. Format mixte : présentiel et/ou distanciel.
 // ─────────────────────────────────────────────────────────────
 
 export const academie = {
@@ -9,7 +9,7 @@ export const academie = {
     "Des formations concrètes, construites sur plus de treize ans de pratique en collectivités et en services de secours. On apprend en manipulant : exercices sur des données réelles, et si possible sur les vôtres.",
   formats: [
     { icon: 'map', title: 'Intra ou inter', text: 'Dans vos locaux pour une équipe, ou en session ouverte.' },
-    { icon: 'globe', title: 'Présentiel ou distanciel', text: 'Classe virtuelle possible, avec les mêmes exercices.' },
+    { icon: 'globe', title: 'Format mixte', text: 'Présentiel, distanciel ou les deux, avec les mêmes exercices. Places limitées.' },
     { icon: 'gear', title: 'Sur mesure', text: 'Programme adapté à votre métier, à vos outils et à vos données.' },
     { icon: 'check', title: 'Suivi', text: 'Supports, jeux de données et accompagnement après la formation.' },
   ],
@@ -34,7 +34,7 @@ export const formations = [
     id: 'qgis-initiation',
     title: 'Initiation aux SIG avec QGIS',
     level: 'Découverte',
-    duration: '2 à 3 jours',
+    duration: '1 jour',
     audience: 'Toute personne amenée à produire des cartes ou à exploiter des données géographiques.',
     prerequisites: 'Aisance avec l’outil informatique.',
     objectives: ['Prendre en main QGIS de façon autonome', 'Importer, interroger et mettre en forme des données', 'Produire des cartes de qualité'],
@@ -45,7 +45,7 @@ export const formations = [
     id: 'analyse-spatiale',
     title: 'Introduction à l’analyse spatiale',
     level: 'Intermédiaire',
-    duration: '1 à 2 jours',
+    duration: '1 jour',
     audience: 'Utilisateurs de SIG souhaitant passer de la carte à l’analyse.',
     prerequisites: 'Bases de QGIS.',
     objectives: ['Mobiliser les principaux traitements géométriques', 'Croiser des couches pour répondre à une question métier', 'Interpréter et restituer les résultats'],
@@ -64,6 +64,17 @@ export const formations = [
     tools: ['QGIS', 'Modeleur', 'Atlas'],
   },
   {
+    id: 'atlas',
+    title: 'Création d’atlas et géoréférencement',
+    level: 'Intermédiaire',
+    duration: '1 jour',
+    audience: 'Services SIG, urbanisme, patrimoine, secours : toute équipe qui produit des cartes en série.',
+    prerequisites: 'Bases de QGIS.',
+    objectives: ['Géoréférencer des plans et documents anciens', 'Produire automatiquement un atlas de cartes', 'Standardiser les mises en page'],
+    program: ['Géoréférencement de plans scannés', 'Préparer une couche de couverture', 'Générateur d’atlas QGIS', 'Modèles de mise en page et exports PDF'],
+    tools: ['QGIS', 'Atlas', 'Géoréférenceur'],
+  },
+  {
     id: 'pyqgis',
     title: 'Automatiser QGIS avec Python (PyQGIS)',
     level: 'Avancé',
@@ -76,9 +87,9 @@ export const formations = [
   },
   {
     id: 'bdd-spatiales',
-    title: 'Bases de données géospatiales',
+    title: 'Géomatique & bases de données géospatiales',
     level: 'Intermédiaire',
-    duration: '2 à 3 jours',
+    duration: '2 jours',
     audience: 'Géomaticiens, administrateurs de données, informaticiens.',
     prerequisites: 'Bases de SQL appréciées.',
     objectives: ['Concevoir et administrer une base spatiale', 'Interroger les données en SQL spatial', 'Sécuriser et sauvegarder la base'],
@@ -95,6 +106,17 @@ export const formations = [
     objectives: ['Comprendre l’architecture d’un WebSIG', 'Publier un projet QGIS sur le web', 'Gérer les droits et les mises à jour'],
     program: ['Architecture : QGIS Server, flux OGC (WMS, WFS)', 'Publication avec Lizmap', 'Publication avec QWC2', 'Gestion des utilisateurs et des droits', 'Bonnes pratiques de performance'],
     tools: ['QGIS Server', 'Lizmap', 'QWC2'],
+  },
+  {
+    id: 'fme-initiation',
+    title: 'Initiation à l’ETL FME',
+    level: 'Découverte',
+    duration: '1 jour',
+    audience: 'Géomaticiens et gestionnaires de données qui découvrent l’ETL.',
+    prerequisites: 'Pratique d’un SIG.',
+    objectives: ['Comprendre le principe d’un ETL', 'Construire un premier projet FME', 'Convertir et transformer des données géographiques'],
+    program: ['Extraire, transformer, charger : à quoi sert un ETL', 'Interface de FME Form', 'Lecteurs, scripteurs et premiers transformers', 'Cas pratique : conversion et nettoyage d’un jeu de données'],
+    tools: ['FME Form'],
   },
   {
     id: 'fme-form',
@@ -120,7 +142,7 @@ export const formations = [
   },
   {
     id: 'analyse-reseau',
-    title: 'Routage et analyse réseau',
+    title: 'Comprendre les outils de routing et Network Analyst',
     level: 'Avancé',
     duration: '2 jours',
     audience: 'Géomaticiens, analystes, services de secours, mobilité ou logistique.',
@@ -129,6 +151,18 @@ export const formations = [
     program: ['Graphes routiers à partir d’OpenStreetMap', 'pgRouting dans PostGIS', 'Moteurs OSRM et Valhalla', 'Network Analyst (ArcGIS)', 'Cas pratiques : couverture des secours, accessibilité, zone de chalandise'],
     tools: ['pgRouting', 'OSRM', 'Valhalla', 'Network Analyst'],
     demo: 'itineraire',
+  },
+  {
+    id: 'geomarketing',
+    title: 'Géomarketing avec les outils de routing et Network Analyst',
+    level: 'Avancé',
+    duration: '2 jours',
+    audience: 'Chargés d’études, développeurs économiques, enseignes, réseaux de services.',
+    prerequisites: 'Pratique de QGIS ou d’ArcGIS.',
+    objectives: ['Délimiter des zones de chalandise réalistes', 'Évaluer un potentiel de marché', 'Optimiser l’implantation de points de vente ou d’équipements'],
+    program: ['Principes du géomarketing', 'Isochrones et zones de chalandise', 'Croisement avec les données socio-démographiques (INSEE)', 'Analyse de concurrence et de cannibalisation', 'Scénarios d’implantation'],
+    tools: ['Network Analyst', 'OSRM', 'Valhalla', 'QGIS'],
+    demo: 'isochrones',
   },
   {
     id: 'geocodage',

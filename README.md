@@ -1,4 +1,4 @@
-# Portfolio — Bathie Ndiaye
+# Expert Géomatique Conseils — Bathie Ndiaye
 
 Ingénieur Géomaticien · Consultant en SIG, données et ingénierie territoriale
 Expert en géointelligence décisionnelle et cartographie opérationnelle.
@@ -15,6 +15,7 @@ Expert en géointelligence décisionnelle et cartographie opérationnelle.
 - `/` : accueil (profils, expertises, prestations, réalisations, parcours, contact)
 - `/demonstrateurs` : géocodage BAN (Géoplateforme IGN) / Nominatim, itinéraires OSRM, isochrones Valhalla
 - `/sig-academie` : catalogue des formations (`src/data/academie.js`)
+- `/parcours` : expériences et formation (accessible depuis la section Références)
 
 Les démonstrateurs utilisent les serveurs publics (Géoplateforme IGN, OSMF, FOSSGIS) : usage raisonnable,
 ≈ 1 requête/s pour OSRM, Valhalla et Nominatim. Les URL sont centralisées dans `src/lib/geoApi.js`

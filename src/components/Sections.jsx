@@ -15,7 +15,7 @@ const NAV = [
   { id: 'projets', label: 'Réalisations' },
   { page: '/demonstrateurs', label: 'Démonstrateurs' },
   { page: '/sig-academie', label: 'SIG Académie' },
-  { id: 'parcours', label: 'Parcours' },
+  { id: 'references', label: 'Références' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -44,9 +44,12 @@ export function Header({ theme, toggleTheme }) {
   return (
     <header className={`header ${scrolled || !onHome ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
-        <Link to="/" className="brand" onClick={() => { setOpen(false); window.scrollTo(0, 0) }}>
-          <span className="brand-mark">BN</span>
-          <span className="brand-text">Bathie <strong>Ndiaye</strong></span>
+        <Link to="/" className="brand" aria-label="Expert Géomatique Conseils, accueil" onClick={() => { setOpen(false); window.scrollTo(0, 0) }}>
+          <img className="brand-logo" src={asset('logo-egc-icone.webp')} alt="" width="40" height="39" />
+          <span className="brand-text">
+            <strong>Expert Géomatique</strong>
+            <small>Conseils</small>
+          </span>
         </Link>
         <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Navigation principale">
           {NAV.map((n) => {
@@ -277,43 +280,56 @@ export function Projects() {
 }
 
 /* ───────── Parcours & compétences ───────── */
+export function Timeline() {
+  return (
+    <>
+      <ol className="timeline">
+        {experiences.map((e, i) => (
+          <Reveal as="li" key={e.title + e.period} delay={i * 60}>
+            <div className="t-head">
+              <div>
+                <span className="t-period">{e.period}</span>
+                <h3>{e.title}</h3>
+                {e.org && <p className="t-org">{e.org}</p>}
+              </div>
+              {e.logo && <img className="t-logo" src={asset('logos/' + e.logo)} alt="" loading="lazy" />}
+            </div>
+            <p>{e.text}</p>
+          </Reveal>
+        ))}
+      </ol>
+    </>
+  )
+}
+
+export function Education() {
+  return (
+    <ul className="education">
+      {education.map((d) => (
+        <Reveal as="li" key={d.title}>
+          <div>
+            <strong>{d.title}</strong>
+            {d.detail && <span>{d.detail}</span>}
+            <em>{d.place}</em>
+          </div>
+          {d.logo && <img src={asset('logos/' + d.logo)} alt="" loading="lazy" />}
+        </Reveal>
+      ))}
+    </ul>
+  )
+}
+
+/* Compétences, terrains d'intervention et références (sans l'aspect CV) */
 export function Journey() {
   return (
-    <section className="section section-alt" id="parcours">
+    <section className="section section-alt" id="references">
+      <div className="container">
+        <SectionHead kicker="Compétences & références" title="Plus de treize ans au service des territoires"
+          text="Des services de secours aux collectivités, en passant par l'urbanisme et la recherche : une expertise éprouvée sur le terrain, en France et à l'international." />
+      </div>
       <div className="container journey-grid">
         <div>
-          <SectionHead kicker="Parcours" title="Plus de treize ans au service des territoires" />
-          <ol className="timeline">
-            {experiences.map((e, i) => (
-              <Reveal as="li" key={e.title + e.period} delay={i * 60}>
-                <div className="t-head">
-                  <div>
-                    <span className="t-period">{e.period}</span>
-                    <h3>{e.title}</h3>
-                    {e.org && <p className="t-org">{e.org}</p>}
-                  </div>
-                  {e.logo && <img className="t-logo" src={asset('logos/' + e.logo)} alt="" loading="lazy" />}
-                </div>
-                <p>{e.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-          <h3 className="sub-title small">Formation</h3>
-          <ul className="education">
-            {education.map((d) => (
-              <Reveal as="li" key={d.title}>
-                <div>
-                  <strong>{d.title}</strong>
-                  {d.detail && <span>{d.detail}</span>}
-                  <em>{d.place}</em>
-                </div>
-                {d.logo && <img src={asset('logos/' + d.logo)} alt="" loading="lazy" />}
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <SectionHead kicker="Compétences" title="Boîte à outils" />
+          <h3 className="sub-title small first">Boîte à outils</h3>
           <div className="skills">
             {skills.map((g, i) => (
               <Reveal key={g.group} className="skill-group" delay={i * 70}>
@@ -322,9 +338,18 @@ export function Journey() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="map-card">
+        </div>
+        <div>
+          <Reveal className="map-card tall">
             <h3>Terrains d'intervention</h3>
             <InterventionMap />
+          </Reveal>
+          <Reveal className="parcours-link">
+            <div>
+              <strong>Parcours et formation</strong>
+              <span>Chef de service SIG, administrateur des données, ingénieur géomaticien : le détail de mon parcours.</span>
+            </div>
+            <Link className="btn btn-ghost small" to="/parcours">Voir le parcours <Icon name="arrow" size={16} /></Link>
           </Reveal>
         </div>
       </div>
@@ -386,7 +411,7 @@ export function Gallery() {
 /* ───────── Contact ───────── */
 export function Contact() {
   const [params] = useSearchParams()
-  const [form, setForm] = useState({ name: '', email: '', subject: params.get('sujet') ?? '', message: '' })
+  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', subject: params.get('sujet') ?? '', message: '' })
   useEffect(() => { const s = params.get('sujet'); if (s) setForm((f) => ({ ...f, subject: s })) }, [params])
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
@@ -398,14 +423,15 @@ export function Contact() {
     const timeout = setTimeout(() => ctrl.abort(), 20000)
     try {
       const subject = `Demande de contact : ${form.subject}`
+      const fullName = `${form.firstName} ${form.lastName}`.trim()
       // Web3Forms si une clé est renseignée, sinon FormSubmit
       const [url, payload] = contact.web3formsKey
         ? ['https://api.web3forms.com/submit', {
-            access_key: contact.web3formsKey, subject, from_name: form.name,
-            name: form.name, email: form.email, replyto: form.email, message: form.message, botcheck: '',
+            access_key: contact.web3formsKey, subject, from_name: fullName,
+            name: fullName, prenom: form.firstName, nom: form.lastName, email: form.email, replyto: form.email, message: form.message, botcheck: '',
           }]
         : [`https://formsubmit.co/ajax/${contact.email}`, {
-            name: form.name, email: form.email, _replyto: form.email, _subject: subject,
+            name: fullName, email: form.email, _replyto: form.email, _subject: subject,
             message: form.message, _template: 'table', _captcha: 'false',
           }]
       const res = await fetch(url, {
@@ -419,7 +445,7 @@ export function Contact() {
         throw new Error(data.message || `Erreur ${res.status}`)
       }
       setStatus('sent')
-      setForm({ name: '', email: '', subject: '', message: '' })
+      setForm({ firstName: '', lastName: '', email: '', subject: '', message: '' })
     } catch (err) {
       setErrorMsg(err.name === 'AbortError' ? 'Le service d’envoi ne répond pas.' : err.message)
       setStatus('error')
@@ -427,7 +453,7 @@ export function Contact() {
       clearTimeout(timeout)
     }
   }
-  const mailtoFallback = `mailto:${contact.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`)}`
+  const mailtoFallback = `mailto:${contact.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(`${form.message}\n\n— ${form.firstName} ${form.lastName} (${form.email})`)}`
 
   return (
     <section className="section contact" id="contact">
@@ -467,9 +493,10 @@ export function Contact() {
           <Reveal as="form" className="contact-form" onSubmit={send} delay={120}>
             <h3>Écrivez-moi</h3>
             <div className="form-row">
-              <label>Nom<input required autoComplete="name" value={form.name} onChange={set('name')} /></label>
-              <label>E-mail<input required type="email" autoComplete="email" value={form.email} onChange={set('email')} /></label>
+              <label>Prénom<input required autoComplete="given-name" value={form.firstName} onChange={set('firstName')} /></label>
+              <label>Nom<input required autoComplete="family-name" value={form.lastName} onChange={set('lastName')} /></label>
             </div>
+            <label>E-mail<input required type="email" autoComplete="email" value={form.email} onChange={set('email')} /></label>
             <label>Objet<input required value={form.subject} onChange={set('subject')} /></label>
             <label>Message<textarea required rows="5" value={form.message} onChange={set('message')} /></label>
             <button className="btn btn-primary" type="submit" disabled={status === 'sending'}>
@@ -492,10 +519,14 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <span>© {new Date().getFullYear()} Bathie Ndiaye — {identity.title}, {identity.subtitle}</span>
+        <div className="footer-brand">
+          <img src={asset('logo-egc-icone.webp')} alt="" width="32" height="31" loading="lazy" />
+          <span>© {new Date().getFullYear()} Expert Géomatique Conseils — Bathie Ndiaye, {identity.title.toLowerCase()}</span>
+        </div>
         <nav className="footer-links">
           <Link to="/demonstrateurs">Démonstrateurs</Link>
           <Link to="/sig-academie">SIG Académie</Link>
+          <Link to="/parcours">Parcours</Link>
           <Link to="/#contact">Contact</Link>
           <button className="linklike" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Haut de page ↑</button>
         </nav>

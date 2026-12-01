@@ -84,11 +84,10 @@ button { font: inherit; cursor: pointer; }
 .header.is-scrolled { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
 .header-inner { display: flex; align-items: center; gap: 1.5rem; height: 72px; }
 .brand { display: flex; align-items: center; gap: .7rem; font-family: var(--font-title); }
-.brand-mark {
-  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent-2), #1b5fb8); color: #fff; font-weight: 800;
-}
-.brand-text strong { color: var(--accent); }
+.brand-logo { width: 40px; height: auto; flex: none; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+.brand-text strong { font-size: 1.05rem; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+.brand-text small { font-size: .72rem; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
 .nav { display: flex; gap: .3rem; margin-left: auto; }
 .nav a { padding: .5rem .85rem; border-radius: 10px; color: var(--muted); font-weight: 500; font-size: .95rem; transition: color .2s, background .2s; }
 .nav a:hover, .nav a.is-active { color: var(--text); background: var(--surface); }
@@ -474,3 +473,17 @@ button { font: inherit; cursor: pointer; }
   .formats, .formations, .showcase { grid-template-columns: 1fr; }
   .page { padding-top: 96px; }
 }
+
+/* Références & parcours */
+.sub-title.small.first { margin-top: 0; }
+.map-card.tall { margin-top: 0; }
+.map-card.tall .map-wrap { height: 340px; }
+.parcours-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding: 1.2rem 1.4rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.parcours-link strong { display: block; }
+.parcours-link span { color: var(--muted); font-size: .9rem; }
+.parcours-link .btn { flex: none; }
+.parcours-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3.5rem; }
+.demo-cta.compact { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.6rem; margin-top: 1.5rem; }
+.footer-brand { display: flex; align-items: center; gap: .7rem; }
+.footer-brand img { width: 32px; height: auto; }
+@media (max-width: 1000px) { .parcours-grid { grid-template-columns: 1fr; } .parcours-link { flex-direction: column; align-items: flex-start; } }
