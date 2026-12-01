@@ -1,5 +1,10 @@
-import { useEffect, useState } from 'react'
-import { Header, Hero, About, Expertise, Projects, Journey, Gallery, Contact, Footer } from './components/Sections'
+import { useEffect, useState, lazy, Suspense } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { Header, Footer } from './components/Sections'
+import Home from './pages/Home'
+
+const Demos = lazy(() => import('./pages/Demos'))
+const Academie = lazy(() => import('./pages/Academie'))
 
 const initialTheme = () => {
   try {
@@ -7,6 +12,22 @@ const initialTheme = () => {
     if (saved) return saved
   } catch { /* stockage indisponible */ }
   return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+}
+
+/** Remonte en haut de page ou défile jusqu'à l'ancre à chaque navigation */
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (!hash) { window.scrollTo(0, 0); return }
+    let tries = 0
+    const tick = () => {
+      const el = document.getElementById(hash.slice(1))
+      if (el) el.scrollIntoView({ behavior: 'smooth' })
+      else if (tries++ < 20) setTimeout(tick, 50)
+    }
+    tick()
+  }, [pathname, hash])
+  return null
 }
 
 export default function App() {
@@ -17,19 +38,20 @@ export default function App() {
   }, [theme])
 
   return (
-    <>
-      <a href="#apropos" className="skip">Aller au contenu</a>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+      <ScrollManager />
+      <a href="#contenu" className="skip">Aller au contenu</a>
       <Header theme={theme} toggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
-      <main>
-        <Hero />
-        <About />
-        <Expertise />
-        <Projects />
-        <Journey />
-        <Gallery />
-        <Contact />
+      <main id="contenu">
+        <Suspense fallback={<div className="page-loading" />}>
+          <Routes>
+            <Route path="/demonstrateurs" element={<Demos />} />
+            <Route path="/sig-academie" element={<Academie />} />
+            <Route path="*" element={<Home />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
-    </>
+    </BrowserRouter>
   )
 }

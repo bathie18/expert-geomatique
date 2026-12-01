@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import {
   identity, stats, about, profiles, themes, services, catalogue, method, sectors,
   projects, projectCategories, projectsIntro, experiences, education, skills,
@@ -9,14 +10,21 @@ import InterventionMap from './InterventionMap'
 
 /* ───────── En-tête ───────── */
 const NAV = [
-  ['apropos', 'À propos'], ['expertises', 'Expertises'], ['projets', 'Réalisations'],
-  ['parcours', 'Parcours'], ['galerie', 'En images'], ['contact', 'Contact'],
+  { id: 'apropos', label: 'À propos' },
+  { id: 'expertises', label: 'Expertises' },
+  { id: 'projets', label: 'Réalisations' },
+  { page: '/demonstrateurs', label: 'Démonstrateurs' },
+  { page: '/sig-academie', label: 'SIG Académie' },
+  { id: 'parcours', label: 'Parcours' },
+  { id: 'contact', label: 'Contact' },
 ]
 
 export function Header({ theme, toggleTheme }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
   const [scrolled, setScrolled] = useState(false)
+  const { pathname } = useLocation()
+  const onHome = pathname === '/'
 
   useEffect(() => {
     const onScroll = () => {
@@ -25,25 +33,30 @@ export function Header({ theme, toggleTheme }) {
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
+    if (!onHome) return () => window.removeEventListener('scroll', onScroll)
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.isIntersecting && window.scrollY > 200 && setActive(e.target.id))
     }, { rootMargin: '-45% 0px -50% 0px' })
-    NAV.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el) })
-    return () => { window.removeEventListener('scroll', onScroll); io.disconnect() }
-  }, [])
+    const t = setTimeout(() => NAV.forEach(({ id }) => { const el = id && document.getElementById(id); if (el) io.observe(el) }), 300)
+    return () => { window.removeEventListener('scroll', onScroll); io.disconnect(); clearTimeout(t) }
+  }, [onHome])
 
   return (
-    <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
+    <header className={`header ${scrolled || !onHome ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
-        <a href="#top" className="brand" onClick={() => setOpen(false)}>
+        <Link to="/" className="brand" onClick={() => { setOpen(false); window.scrollTo(0, 0) }}>
           <span className="brand-mark">BN</span>
           <span className="brand-text">Bathie <strong>Ndiaye</strong></span>
-        </a>
+        </Link>
         <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Navigation principale">
-          {NAV.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className={active === id ? 'is-active' : ''}
-              onClick={() => setOpen(false)}>{label}</a>
-          ))}
+          {NAV.map((n) => {
+            const isActive = n.page ? pathname === n.page : onHome && active === n.id
+            return (
+              <Link key={n.label} to={n.page ?? `/#${n.id}`}
+                className={`${isActive ? 'is-active' : ''} ${n.page ? 'nav-page' : ''}`}
+                onClick={() => setOpen(false)}>{n.label}</Link>
+            )
+          })}
         </nav>
         <div className="header-actions">
           <button className="icon-btn" onClick={toggleTheme}
@@ -199,6 +212,8 @@ export function Expertise() {
             </div>
           )}
         </div>
+
+        <p className="catalogue-cta"><Link to="/sig-academie">Découvrir le programme détaillé des formations de la SIG Académie <Icon name="arrow" size={16} /></Link></p>
 
         <h3 className="sub-title">Ma méthode</h3>
         <ol className="method">
@@ -370,7 +385,9 @@ export function Gallery() {
 
 /* ───────── Contact ───────── */
 export function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
+  const [params] = useSearchParams()
+  const [form, setForm] = useState({ name: '', email: '', subject: params.get('sujet') ?? '', message: '' })
+  useEffect(() => { const s = params.get('sujet'); if (s) setForm((f) => ({ ...f, subject: s })) }, [params])
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
   const send = async (e) => {
@@ -458,7 +475,12 @@ export function Footer() {
     <footer className="footer">
       <div className="container footer-inner">
         <span>© {new Date().getFullYear()} Bathie Ndiaye — {identity.title}, {identity.subtitle}</span>
-        <a href="#top">Haut de page ↑</a>
+        <nav className="footer-links">
+          <Link to="/demonstrateurs">Démonstrateurs</Link>
+          <Link to="/sig-academie">SIG Académie</Link>
+          <Link to="/#contact">Contact</Link>
+          <button className="linklike" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Haut de page ↑</button>
+        </nav>
       </div>
     </footer>
   )

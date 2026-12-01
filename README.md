@@ -11,6 +11,15 @@ Expert en géointelligence décisionnelle et cartographie opérationnelle.
 - Thème clair / sombre, animations au défilement, filtres de projets, galerie avec visionneuse
 - Déploiement automatique sur GitHub Pages via GitHub Actions
 
+## Pages
+- `/` : accueil (profils, expertises, prestations, réalisations, parcours, contact)
+- `/demonstrateurs` : géocodage BAN (Géoplateforme IGN) / Nominatim, itinéraires OSRM, isochrones Valhalla
+- `/sig-academie` : catalogue des formations (`src/data/academie.js`)
+
+Les démonstrateurs utilisent les serveurs publics (Géoplateforme IGN, OSMF, FOSSGIS) : usage raisonnable,
+≈ 1 requête/s pour OSRM, Valhalla et Nominatim. Les URL sont centralisées dans `src/lib/geoApi.js`
+pour basculer facilement vers vos propres instances.
+
 ## Mettre à jour le contenu
 Tout le contenu (textes, projets, parcours, compétences, lieux de la carte, galerie, coordonnées)
 se trouve dans **`src/data/profile.js`**. Les photos sont dans **`public/images/`** (format WebP).
