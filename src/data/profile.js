@@ -292,10 +292,10 @@ export const experiences = [
 
 export const education = [
   { title: 'Master Ingénierie du développement territorial', detail: 'Parcours Géomatique et analyses spatiales (GEOMAS)', place: 'Grenoble', logo: 'uga.webp' },
-  { title: 'Master SIG et aménagement des territoires (SIGAT)', detail: '', place: 'Rennes' },
-  { title: 'Licence professionnelle', detail: 'Traitement de l’information géographique', place: 'Carcassonne' },
+  { title: 'Master SIG et aménagement des territoires (SIGAT)', detail: '', place: 'Université Rennes 2 · Rennes', logo: 'rennes2.webp' },
+  { title: 'Licence professionnelle', detail: 'Traitement de l’information géographique', place: 'IUT de Carcassonne', logo: 'iut-carcassonne.webp' },
   { title: 'Licence de géographie', detail: 'Université Gaston Berger', place: 'Saint-Louis, Sénégal', logo: 'ugb.webp' },
-  { title: 'Ambassadeur du spatial', detail: 'Formation conférée par le CNES', place: 'Toulouse · 2023' },
+  { title: 'Ambassadeur du spatial', detail: 'Formation conférée par le CNES', place: 'Toulouse · 2023', logo: 'cnes.webp' },
 ]
 
 export const skills = [
@@ -328,7 +328,10 @@ export const trustedBy = [
   { name: 'Département de l’Isère', logo: 'isere.webp' },
   { name: 'Irstea', logo: 'irstea.webp' },
   { name: 'Agence d’urbanisme de la région grenobloise', logo: 'aurg.webp' },
-  { name: 'RemoCra', logo: 'remocra.webp' },
+  { name: 'ARNia — Agence régionale du numérique et de l’intelligence artificielle', logo: 'arnia.webp' },
+  { name: 'Département d’Eure-et-Loir', logo: 'cd28.webp' },
+  { name: 'République du Sénégal', logo: 'senegal.webp' },
+  { name: 'CEGIT', logo: 'cegit.webp' },
 ]
 
 // Lieux affichés sur la carte interactive
@@ -356,7 +359,7 @@ export const gallery = [
 // Coordonnées : laissez une valeur vide ('') pour masquer une ligne.
 export const contact = {
   email: 'contact@expert-geomatique.com', // à confirmer
-  linkedin: '', // URL de votre profil LinkedIn
+  linkedin: 'https://www.linkedin.com/in/bathie-ndiaye-131549a4/',
   booking: 'https://cal.com/bn-kbrycg',
   area: 'Dijon · Bourgogne-Franche-Comté — missions en France et à l’international',
   photo: 'bathie-profil.webp',
