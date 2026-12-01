@@ -390,23 +390,33 @@ export function Contact() {
   useEffect(() => { const s = params.get('sujet'); if (s) setForm((f) => ({ ...f, subject: s })) }, [params])
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
+  const [errorMsg, setErrorMsg] = useState('')
   const send = async (e) => {
     e.preventDefault()
-    setStatus('sending')
+    setStatus('sending'); setErrorMsg('')
+    const ctrl = new AbortController()
+    const timeout = setTimeout(() => ctrl.abort(), 20000)
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${contact.email}`, {
         method: 'POST',
+        signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          name: form.name, email: form.email, _subject: `Demande de contact : ${form.subject}`,
+          name: form.name, email: form.email, _replyto: form.email, _subject: `Demande de contact : ${form.subject}`,
           message: form.message, _template: 'table', _captcha: 'false',
         }),
       })
-      if (!res.ok) throw new Error(res.status)
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || String(data.success) === 'false') {
+        throw new Error(data.message || `Erreur ${res.status}`)
+      }
       setStatus('sent')
       setForm({ name: '', email: '', subject: '', message: '' })
-    } catch {
+    } catch (err) {
+      setErrorMsg(err.name === 'AbortError' ? 'Le service d’envoi ne répond pas.' : err.message)
       setStatus('error')
+    } finally {
+      clearTimeout(timeout)
     }
   }
   const mailtoFallback = `mailto:${contact.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`)}`
@@ -460,7 +470,7 @@ export function Contact() {
             {status === 'sent' && <p className="form-note ok" role="status">Merci, votre message a bien été envoyé. Je vous réponds au plus vite.</p>}
             {status === 'error' && (
               <p className="form-note err" role="alert">
-                L'envoi n'a pas abouti. <a href={mailtoFallback}>Écrivez-moi directement par e-mail</a>.
+                L'envoi n'a pas abouti{errorMsg ? ` (${errorMsg})` : ''}. <a href={mailtoFallback}>Écrivez-moi directement par e-mail</a>.
               </p>
             )}
           </Reveal>
