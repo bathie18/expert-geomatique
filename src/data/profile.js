@@ -358,7 +358,7 @@ export const gallery = [
 
 // Coordonnées : laissez une valeur vide ('') pour masquer une ligne.
 export const contact = {
-  email: 'bathiebn@gmail.com', // reçoit aussi les messages du formulaire (via FormSubmit)
+  email: 'contact@expert-geomatique.fr', // reçoit aussi les messages du formulaire (via FormSubmit)
   linkedin: 'https://www.linkedin.com/in/bathie-ndiaye-131549a4/',
   booking: 'https://cal.com/bn-kbrycg',
   area: 'Dijon · Bourgogne-Franche-Comté — missions en France et à l’international',
