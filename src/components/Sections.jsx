@@ -397,14 +397,22 @@ export function Contact() {
     const ctrl = new AbortController()
     const timeout = setTimeout(() => ctrl.abort(), 20000)
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${contact.email}`, {
+      const subject = `Demande de contact : ${form.subject}`
+      // Web3Forms si une clé est renseignée, sinon FormSubmit
+      const [url, payload] = contact.web3formsKey
+        ? ['https://api.web3forms.com/submit', {
+            access_key: contact.web3formsKey, subject, from_name: form.name,
+            name: form.name, email: form.email, replyto: form.email, message: form.message, botcheck: '',
+          }]
+        : [`https://formsubmit.co/ajax/${contact.email}`, {
+            name: form.name, email: form.email, _replyto: form.email, _subject: subject,
+            message: form.message, _template: 'table', _captcha: 'false',
+          }]
+      const res = await fetch(url, {
         method: 'POST',
         signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: form.name, email: form.email, _replyto: form.email, _subject: `Demande de contact : ${form.subject}`,
-          message: form.message, _template: 'table', _captcha: 'false',
-        }),
+        body: JSON.stringify(payload),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || String(data.success) === 'false') {
