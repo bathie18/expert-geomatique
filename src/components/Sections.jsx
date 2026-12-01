@@ -371,14 +371,28 @@ export function Gallery() {
 /* ───────── Contact ───────── */
 export function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
-  const send = (e) => {
+  const send = async (e) => {
     e.preventDefault()
-    const body = `${form.message}\n\n— ${form.name} (${form.email})`
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${contact.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: form.name, email: form.email, _subject: `[Portfolio] ${form.subject}`,
+          message: form.message, _template: 'table', _captcha: 'false',
+        }),
+      })
+      if (!res.ok) throw new Error(res.status)
+      setStatus('sent')
+      setForm({ name: '', email: '', subject: '', message: '' })
+    } catch {
+      setStatus('error')
+    }
   }
+  const mailtoFallback = `mailto:${contact.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`)}`
 
   return (
     <section className="section contact" id="contact">
@@ -423,8 +437,15 @@ export function Contact() {
             </div>
             <label>Objet<input required value={form.subject} onChange={set('subject')} /></label>
             <label>Message<textarea required rows="5" value={form.message} onChange={set('message')} /></label>
-            <button className="btn btn-primary" type="submit">Envoyer <Icon name="send" size={18} /></button>
-            {sent && <p className="form-note">Votre messagerie s'est ouverte avec le message prérempli. Il ne reste qu'à l'envoyer.</p>}
+            <button className="btn btn-primary" type="submit" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Envoi…' : 'Envoyer'} <Icon name="send" size={18} />
+            </button>
+            {status === 'sent' && <p className="form-note ok" role="status">Merci, votre message a bien été envoyé. Je vous réponds au plus vite.</p>}
+            {status === 'error' && (
+              <p className="form-note err" role="alert">
+                L'envoi n'a pas abouti. <a href={mailtoFallback}>Écrivez-moi directement par e-mail</a>.
+              </p>
+            )}
           </Reveal>
         </div>
       </div>
