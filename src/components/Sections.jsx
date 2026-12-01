@@ -381,7 +381,7 @@ export function Contact() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          name: form.name, email: form.email, _subject: `[Portfolio] ${form.subject}`,
+          name: form.name, email: form.email, _subject: `Demande de contact : ${form.subject}`,
           message: form.message, _template: 'table', _captcha: 'false',
         }),
       })
