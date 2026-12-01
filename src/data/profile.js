@@ -360,7 +360,7 @@ export const gallery = [
 export const contact = {
   email: 'contact@expert-geomatique.fr', // reçoit aussi les messages du formulaire (via FormSubmit)
   // Clé d'accès Web3Forms (publique par conception) : https://web3forms.com
-  web3formsKey: '',
+  web3formsKey: 'f36d9c5d-6209-417c-93af-679a8019a4fe',
   linkedin: 'https://www.linkedin.com/in/bathie-ndiaye-131549a4/',
   booking: 'https://cal.com/bn-kbrycg',
   area: 'Dijon · Bourgogne-Franche-Comté — missions en France et à l’international',
