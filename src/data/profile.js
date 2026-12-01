@@ -10,36 +10,36 @@ export const identity = {
   subtitle: 'Consultant en SIG, données et ingénierie territoriale',
   roles: [
     'Ingénieur Géomaticien',
-    'Consultant SIG & géodonnées',
+    'Consultant SIG, données & ingénierie territoriale',
     'Expert en géointelligence décisionnelle',
     'Spécialiste de la cartographie opérationnelle',
-    'Formateur SIG',
+    'Formateur SIG & géodonnées',
   ],
   pitch:
-    "J'aide les collectivités, les services de secours et les organisations à transformer leurs données géographiques en décisions : bases de données spatiales, WebSIG, observatoires, cartographie de crise et gouvernance de la donnée.",
+    "J'aide les collectivités, les services de secours, les entreprises et les organisations à transformer leurs données en décisions : bases de données géographiques, WebSIG, automatisation, analyse réseau, géomarketing, cartographie de crise et gouvernance de la donnée.",
   location: 'Dijon, France · Interventions en France et à l’international',
   values: ['Dynamisme', 'Rigueur', "Esprit d'équipe"],
   motto: 'Convaincre par la démonstration',
 }
 
 export const stats = [
-  { value: 10, suffix: '+', label: "années d'expérience en SIG" },
-  { value: 10, suffix: '+', label: 'années à la tête du service SIG d’un SDIS' },
+  { value: 13, suffix: '+', label: "années d'expérience en géomatique et données" },
+  { value: 10, suffix: '+', label: 'dont en qualité de chef SIG / administrateur des données' },
   { value: 3, suffix: '', label: 'pôles : technique, conseil, formation' },
   { value: 'FR · INT', suffix: '', label: 'missions en France et à l’international', raw: true },
 ]
 
 export const about = {
   paragraphs: [
-    "Diplômé en géomatique et ingénierie territoriale, j'ai exercé plus de dix ans comme ingénieur géomaticien et développeur territorial : services d'incendie et de secours, agence d'urbanisme, conseil départemental et institut de recherche.",
-    "J'ai notamment dirigé pendant plus de dix ans le service SIG de services départementaux d'incendie et de secours (SDIS) : cartographie de crise, inondations, accidentologie routière, sécurisation de manifestations publiques et d'événements d'envergure, gestion de données stratégiques.",
-    "Aujourd'hui consultant indépendant, j'accompagne les acteurs publics et privés sur la gouvernance des données et les solutions géospatiales d'aide à la décision, en privilégiant les technologies open source. Je suis également formateur SIG au GRETA 89 et à l'Université de Bourgogne Europe.",
+    "Diplômé en géomatique et ingénierie territoriale, j'ai exercé plus de treize ans comme ingénieur géomaticien et développeur territorial : services d'incendie et de secours, agence d'urbanisme, conseil départemental et institut de recherche.",
+    "Plus de dix de ces années ont été consacrées à la fonction de chef SIG et d'administrateur des données en services départementaux d'incendie et de secours : cartographie de crise, inondations, accidentologie routière, sécurisation de manifestations publiques et d'événements d'envergure, gestion de données stratégiques.",
+    "Aujourd'hui consultant indépendant, j'accompagne les acteurs publics et privés sur la gouvernance des données et les solutions géospatiales d'aide à la décision, en privilégiant les technologies open source. Je transmets également mon savoir-faire comme formateur SIG.",
   ],
   highlights: [
-    'Chef de service SIG en SDIS pendant plus de 10 ans',
-    'Missions en France et à l’international',
-    'Formateur GRETA 89 et UBE',
-    'Ambassadeur de l’espace (CNES)',
+    'Administrateur SIG',
+    'Formateur en SIG et géodonnées',
+    'Ambassadeur du spatial (CNES)',
+    'Entrepreneur et consultant expérimenté sur des missions en France et à l’international',
   ],
 }
 
@@ -52,8 +52,8 @@ export const profiles = [
     text: "Concevoir, administrer et faire évoluer des systèmes d'information géographique robustes, au service des politiques territoriales.",
     points: [
       'Architecture et administration de SIG',
-      'Bases de données géographiques (PostGIS)',
-      'Migration et déploiement de WebSIG (QWC2, Lizmap)',
+      'Bases de données géographiques',
+      'Migration et déploiement de WebSIG',
       'Observatoires territoriaux et open data',
       'Infrastructures de données géographiques (IDG)',
     ],
@@ -73,162 +73,291 @@ export const profiles = [
   },
 ]
 
+// Domaines thématiques
+export const themes = [
+  { icon: 'map', title: 'Ingénierie territoriale', text: 'Diagnostics, aménagement, urbanisme, foncier, environnement, patrimoine et réseaux au service des collectivités.' },
+  { icon: 'layers', title: 'Géomatique & géodonnées', text: 'Collecte, structuration, contrôle qualité et diffusion de données géographiques fiables.' },
+  { icon: 'database', title: 'Données & gouvernance', text: 'Référentiels, qualité, catalogage, open data : faire de la donnée un actif maîtrisé et partagé.' },
+  { icon: 'alert', title: 'Cartographie opérationnelle', text: 'Cartes d’intervention, couverture des secours, sécurité civile et gestion de crise.' },
+  { icon: 'target', title: 'Géointelligence décisionnelle', text: 'Analyse des risques et des menaces, indicateurs et tableaux de bord pour décider vite et bien.' },
+  { icon: 'store', title: 'Géomarketing', text: 'Zones de chalandise, potentiel de marché, implantation de points de vente ou d’équipements.' },
+  {
+    icon: 'route', title: 'Routage & analyse réseau',
+    text: 'Graphes routiers (Valhalla, OSRM, pgRouting) et Network Analyst : itinéraires, matrices origine-destination, isochrones, couverture.',
+  },
+  { icon: 'pin', title: 'Géocodage direct & inverse', text: 'Fiabilisation des adresses et géocodage de masse : BAN / Addok, solutions éditeurs (Precisely) et open source.' },
+]
+
+// Prestations (Expert Géomatique Conseils)
 export const services = [
   {
     icon: 'layers',
-    title: 'Technique',
-    text: 'Conception et administration de SIG, bases de données géographiques, automatisation des traitements (ETL, PyQGIS), migration vers le WebSIG.',
-    items: ['SIG & bases spatiales', 'ETL & automatisation', 'WebSIG & API', 'Géocodage & adressage'],
+    title: 'Solutions SIG & data engineering',
+    text: 'Structuration des données, modèles géospatiaux avancés, optimisation des pipelines et analyses spatiales de haute précision.',
+    items: ['QGIS', 'ArcGIS', 'PostGIS', 'FME', 'Python'],
+  },
+  {
+    icon: 'alert',
+    title: 'Cartographie opérationnelle',
+    text: 'Outils pour les SDIS, les collectivités, la gestion de crise, la sécurité civile, la mobilité et l’environnement : cartes intelligentes, tableaux de bord décisionnels, modèles d’accessibilité, isochrones et analyses de réseau.',
+    items: ['Cartes d’intervention', 'Isochrones', 'Tableaux de bord'],
+  },
+  {
+    icon: 'gear',
+    title: 'Automatisation & méthodes',
+    text: 'Développement de scripts, automatisation des workflows et normalisation des données pour gagner en efficacité, de façon mesurable.',
+    items: ['ETL', 'PyQGIS', 'FME Form / Flow', 'Reporting'],
   },
   {
     icon: 'compass',
-    title: 'Conseil',
-    text: 'Gouvernance des géodonnées, schémas directeurs SIG, observatoires territoriaux, jumeaux numériques et stratégie open data.',
-    items: ['Gouvernance de la donnée', 'Observatoires', 'Jumeaux numériques', 'Diagnostic territorial'],
-  },
-  {
-    icon: 'graduation',
-    title: 'Formation',
-    text: 'Formations sur mesure, du grand public aux experts : QGIS, MapInfo, analyse spatiale, acculturation à la donnée pour élus et décideurs.',
-    items: ['QGIS & écosystème libre', 'MapInfo / Precisely', 'Analyse spatiale', 'Acculturation à la donnée'],
+    title: 'Conseil & gestion de projet',
+    text: 'Audit et diagnostic SIG, stratégie SIG, choix et intégration des outils, planification, suivi et pilotage de projets géomatiques.',
+    items: ['Audit SIG', 'Stratégie', 'Pilotage'],
   },
 ]
 
-// Réalisations par domaine d'expertise (filtrables)
+// Catalogue détaillé des prestations, par catégorie
+export const catalogue = [
+  { group: 'Accompagnement stratégique', items: ['Audit & diagnostic SIG', 'Définition de la stratégie SIG', 'Choix et intégration des outils'] },
+  { group: 'SIG & analyses spatiales', items: ['Géoréférencement', 'Création d’atlas', 'Routing et Network Analyst', 'Géomarketing', 'Géocodage'] },
+  { group: 'Géodonnées', items: ['Collecte de données géospatiales', 'Structuration de données', 'Saisie & intégration de géodonnées', 'Contrôle qualité des géodonnées'] },
+  { group: 'Automatisation', items: ['Optimisation des traitements avec FME Form', 'Optimisation des traitements avec FME Flow', 'Scripts Python / PyQGIS'] },
+  { group: 'Portails cartographiques', items: ['Projet WebSIG open source', 'Optimisation d’un WebSIG Lizmap', 'Optimisation d’un WebSIG QWC'] },
+  {
+    group: 'Formations',
+    items: ['Fondamentaux des SIG', 'Initiation aux SIG avec QGIS', 'Analyse spatiale avancée avec QGIS', 'Introduction aux WebSIG open source', 'Bases de données géospatiales'],
+  },
+]
+
+export const method = [
+  { step: 'Diagnostic', text: 'Évaluer la maturité géomatique, identifier les goulots d’étranglement et prioriser les actions à fort impact.' },
+  { step: 'Proposition', text: 'Formaliser une feuille de route claire : solutions retenues, livrables, planning et budget.' },
+  { step: 'Conception', text: 'Préparer les données, modéliser l’architecture SIG, concevoir scripts, pipelines, tableaux de bord et paramétrer les outils.' },
+  { step: 'Transmission', text: 'Livrer, former les équipes, documenter et accompagner la mise en production pour une autonomie durable.' },
+]
+
+export const sectors = [
+  { title: 'Sécurité civile & secours', text: 'Solutions géomatiques pour les services d’incendie et de secours et les acteurs de la sécurité civile.' },
+  { title: 'Aménagement du territoire', text: 'Analyse géospatiale, planification urbaine et gestion des ressources.' },
+  { title: 'Transports & mobilité', text: 'Optimisation des réseaux, modélisation de flux et études d’accessibilité.' },
+]
+
+// ─── Réalisations ───
 export const projectsIntro =
   "De nombreux projets, en France et à l'international, ont été menés grâce à mon expertise dans les domaines de la data, des géodonnées, de leur gouvernance et de l'optimisation des performances."
 
-export const projectCategories = ['Tous', 'Data & gouvernance', 'Géodonnées', 'Performance', 'Formation']
+export const projectCategories = ['Tous', 'Data & gouvernance', 'Géodonnées', 'Performance', 'Ingénierie territoriale', 'Formation']
 
 export const projects = [
   {
-    title: 'Gouvernance des géodonnées',
+    title: 'Déploiement de RemoCra, gestion des points d’eau incendie',
     category: 'Data & gouvernance',
-    text: 'Structuration des données, référentiels partagés, règles de qualité et de mise à jour : faire de la donnée géographique un actif fiable et maîtrisé.',
-    tags: ['Référentiels', 'Qualité', 'Catalogage'],
+    meta: 'SDIS de la Côte-d’Or · 2019',
+    image: 'hydrant.webp', fit: 'contain',
+    text: 'Reprise de l’historique des points d’eau incendie vers le modèle de données de l’éditeur, et synchronisation bidirectionnelle avec le système de gestion de l’alerte du CTA-CODIS (DECI).',
+    tags: ['FME', 'Appariement', 'Interopérabilité'],
   },
   {
-    title: 'Observatoires et tableaux de bord',
+    title: 'Remplacement d’un WebSIG éditeur par une solution open source',
+    category: 'Performance',
+    meta: 'SDIS du Doubs · chef du service SIG',
+    text: 'Solution éditeur trop coûteuse et inadaptée : rupture du marché, déploiement d’un portail cartographique open source sur serveur interne, gestion des droits, publication, maintien en condition opérationnelle et formation des utilisateurs.',
+    tags: ['WebSIG open source', 'Réduction des coûts', 'Formation'],
+  },
+  {
+    title: 'Migration d’une instance de bases de données',
+    category: 'Performance',
+    meta: 'SDIS de la Côte-d’Or · administrateur SIG',
+    text: 'Montée de version de PostgreSQL en production sans impact pour les utilisateurs : analyse de compatibilité, conservation des schémas, rôles et privilèges, stratégie de sauvegarde pg_dump / pg_restore.',
+    tags: ['PostgreSQL', 'FME', 'ArcGIS Server'],
+  },
+  {
+    title: 'Automatisation de la génération des plans parcellaires',
+    category: 'Performance',
+    meta: 'Ingénieur SIG',
+    text: 'Chaîne automatisée de production de plans : administration de la base, interopérabilité base de données / SIG, reporting Python avec génération des PDF.',
+    tags: ['QGIS', 'FME', 'PostgreSQL', 'PyQGIS'],
+  },
+  {
+    title: 'Accessibilité d’un service essentiel et isochrones',
+    category: 'Géodonnées',
+    meta: 'Analyse réseau',
+    image: 'analyse-reseau.webp',
+    text: 'Analyse géospatiale de l’accessibilité et visualisation des zones couvertes par un service essentiel : temps de parcours, isochrones, matrices origine-destination.',
+    tags: ['Network Analyst', 'pgRouting', 'Isochrones'],
+  },
+  {
+    title: 'Générateur automatique de cartes opérationnelles',
+    category: 'Géodonnées',
+    meta: 'Cartographie opérationnelle',
+    image: 'sdis-poste-commandement.webp',
+    text: 'Pipeline complet de traitement des données et génération automatique de cartes pour les interventions et la cartographie de crise.',
+    tags: ['Automatisation', 'Atlas', 'Gestion de crise'],
+  },
+  {
+    title: 'Base de données des infrastructures de télécommunications',
+    category: 'Ingénierie territoriale',
+    meta: 'Conseil départemental de l’Isère · 2011',
+    text: 'Projet « Numérisère » : SIG départemental des réseaux télécoms, cartographie de la couverture pour résorber les zones blanches et préparer le réseau d’initiative publique très haut débit.',
+    tags: ['Aménagement numérique', 'THD', 'Atlas de couverture'],
+  },
+  {
+    title: 'SIG pour la production de biogaz par méthanisation agricole',
+    category: 'Ingénierie territoriale',
+    meta: 'Géomaticien · 2013',
+    text: 'Mise en place systémique d’un SIG : modélisation des processus et études de zones d’implantation d’équipements.',
+    tags: ['Énergie', 'Analyse multicritère', 'ModelBuilder'],
+  },
+  {
+    title: 'Gouvernance des géodonnées et observatoires',
     category: 'Data & gouvernance',
-    text: "Indicateurs territoriaux, cartographie thématique et tableaux de bord pour suivre l'action publique et éclairer la décision.",
-    tags: ['Indicateurs', 'Dataviz', 'Aide à la décision'],
+    meta: 'Conseil',
+    text: 'Référentiels partagés, règles de qualité et de mise à jour, indicateurs et tableaux de bord pour piloter l’action publique.',
+    tags: ['Référentiels', 'Qualité', 'Dataviz'],
   },
   {
-    title: 'Cartographie opérationnelle et de crise',
-    category: 'Géodonnées',
-    text: 'Plus de dix ans en SDIS : inondations, accidents de la route, manifestations publiques et grands événements, cartographie d’aide au commandement.',
-    tags: ['Gestion de crise', 'Secours', 'Atlas'],
-  },
-  {
-    title: 'Bases de données et infrastructures géographiques',
-    category: 'Géodonnées',
-    text: 'Conception et administration de bases spatiales, diffusion des données via des services standardisés et des infrastructures de données géographiques.',
-    tags: ['PostGIS', 'Flux OGC', 'IDG'],
-  },
-  {
-    title: 'Géocodage et adressage',
-    category: 'Géodonnées',
-    text: 'Fiabilisation des adresses et géocodage de fichiers métiers, avec des solutions éditeurs comme open source.',
-    tags: ['Adresses', 'Precisely', 'Open source'],
-  },
-  {
-    title: 'Migration et déploiement de WebSIG',
-    category: 'Performance',
-    text: 'Passage du SIG bureautique au web : applications cartographiques accessibles aux équipes métiers et aux décideurs.',
-    tags: ['QWC2', 'Lizmap', 'QGIS Server'],
-  },
-  {
-    title: 'Automatisation et optimisation des traitements',
-    category: 'Performance',
-    text: 'Chaînes ETL et scripts automatisés pour fiabiliser les mises à jour, réduire les tâches manuelles et accélérer la production.',
-    tags: ['ETL', 'PyQGIS', 'FME'],
-  },
-  {
-    title: 'Acculturation à la donnée — élus et décideurs',
+    title: 'Acculturation à la donnée pour élus et décideurs',
     category: 'Formation',
-    text: 'Formation pour l’ARNia (Bourgogne-Franche-Comté) : comprendre, gouverner et valoriser la donnée publique.',
+    meta: 'ARNia · Bourgogne-Franche-Comté',
+    text: 'Formation pour comprendre, gouverner et valoriser la donnée publique dans les territoires.',
     tags: ['Gouvernance', 'Open data', 'Élus'],
   },
   {
     title: 'Formations SIG',
     category: 'Formation',
-    text: 'Formations aux SIG et à l’analyse spatiale au GRETA 89 et à l’Université de Bourgogne Europe.',
-    tags: ['QGIS', 'MapInfo', 'Analyse spatiale'],
+    meta: 'GRETA 89 · Université de Bourgogne',
+    text: 'Formations aux SIG, à QGIS et à l’analyse spatiale, et interventions auprès des étudiants dans le cadre du GEOFORUM.',
+    tags: ['QGIS', 'Analyse spatiale', 'Pédagogie'],
   },
 ]
 
+// ─── Parcours ───
+// Vérifiez les dates : elles reprennent celles de l'ancien site.
 export const experiences = [
   {
     period: 'Aujourd’hui',
     title: 'Consultant SIG & géodonnées',
-    org: 'Expert Géomatique Conseils (EGC) — CAE Bourgogne',
-    text: 'Missions de conseil, de réalisation technique et de formation auprès de collectivités, d’entreprises et d’organismes publics.',
+    org: 'Expert Géomatique Conseils (EGC)',
+    text: 'Conseil, réalisation technique et formation auprès des collectivités, des entreprises et des organismes publics.',
   },
   {
     period: 'En parallèle',
     title: 'Formateur SIG',
-    org: 'GRETA 89 · Université de Bourgogne Europe',
+    org: 'GRETA 89 · Université de Bourgogne (GEOFORUM)',
     text: 'Formations aux SIG, à l’analyse spatiale et à la donnée géographique.',
   },
   {
-    period: '10+ ans',
-    title: 'Chef de service SIG',
-    org: 'Services départementaux d’incendie et de secours (SDIS)',
-    text: 'Cartographie opérationnelle et de crise, gestion des données stratégiques, aide à la décision pour le commandement.',
-  },
-  {
-    period: 'Auparavant',
+    period: 'À partir de 2019',
     title: 'Ingénieur géomaticien',
-    org: 'Agence d’urbanisme · Conseil départemental · Institut de recherche',
-    text: 'Bases de données territoriales, diagnostics, atlas et analyses spatiales.',
+    org: 'SDIS de la Côte-d’Or (SDIS 21)',
+    logo: 'sdis21.webp',
+    text: 'Cartographie opérationnelle, déploiement de RemoCra, interopérabilité avec le système d’alerte, administration des données stratégiques.',
   },
   {
-    period: 'Formation',
-    title: 'Diplôme en géomatique et ingénierie territoriale',
-    org: '',
-    text: 'Géomatique, aménagement et développement des territoires.',
+    period: '2018 – 2019',
+    title: 'Chef du service SIG',
+    org: 'SDIS du Doubs (SDIS 25)',
+    logo: 'sdis25.webp',
+    text: 'Pilotage du service SIG, remplacement du WebSIG éditeur par une solution open source, formation des utilisateurs.',
   },
+  {
+    period: '2015 – 2018',
+    title: 'Administrateur SIG',
+    org: 'SDIS de la Côte-d’Or (SDIS 21)',
+    logo: 'sdis21.webp',
+    text: 'Module SIG relié aux systèmes d’alerte et de gestion opérationnelle, bases de données, cartographie des projets structurants (SDACR…), OpenStreetMap, ETL, formation des opérateurs du CTA-CODIS et des agents DECI.',
+  },
+  {
+    period: '2014',
+    title: 'Géomaticien',
+    org: 'Agence d’urbanisme de la région grenobloise',
+    logo: 'aurg.webp',
+    text: 'Bases de données territoriales et production cartographique pour l’aménagement et l’urbanisme.',
+  },
+  {
+    period: '2013',
+    title: 'Chargé de missions SIG',
+    org: 'Irstea',
+    logo: 'irstea.webp',
+    text: 'SIG pour la méthanisation agricole : modélisation des processus et études d’implantation.',
+  },
+  {
+    period: '2011 – 2012',
+    title: 'Alternant en géomatique',
+    org: 'Conseil départemental de l’Isère',
+    logo: 'isere.webp',
+    text: 'Aménagement numérique : base de données des infrastructures télécoms, atlas de couverture WiFi et ADSL.',
+  },
+]
+
+export const education = [
+  { title: 'Master Ingénierie du développement territorial', detail: 'Parcours Géomatique et analyses spatiales (GEOMAS)', place: 'Grenoble', logo: 'uga.webp' },
+  { title: 'Master SIG et aménagement des territoires (SIGAT)', detail: '', place: 'Rennes' },
+  { title: 'Licence professionnelle', detail: 'Traitement de l’information géographique', place: 'Carcassonne' },
+  { title: 'Licence de géographie', detail: 'Université Gaston Berger', place: 'Saint-Louis, Sénégal', logo: 'ugb.webp' },
+  { title: 'Ambassadeur du spatial', detail: 'Formation conférée par le CNES', place: 'Toulouse · 2023' },
 ]
 
 export const skills = [
   {
     group: 'Analyse & cartographie',
-    items: ['Cartographie et analyse spatiale', 'Création d’atlas', 'Géoréférencement', 'Diagnostic territorial', 'Géocodage & adressage'],
+    items: ['Cartographie et analyse spatiale', 'Création d’atlas', 'Géoréférencement', 'Diagnostic territorial', 'Géomarketing'],
+  },
+  {
+    group: 'Réseaux & adresses',
+    items: ['Valhalla', 'OSRM', 'pgRouting', 'Network Analyst', 'Isochrones & matrices OD', 'BAN / Addok', 'Géocodage direct & inverse'],
   },
   {
     group: 'Données & infrastructures',
-    items: ['Administration de bases géospatiales', 'Automatisation ETL', 'IDG / Open Data', 'OpenStreetMap', 'API géographiques'],
+    items: ['Administration et sécurisation de bases', 'ETL & automatisation', 'IDG / Open data', 'OpenStreetMap', 'WebSIG & outils mobiles'],
   },
   {
     group: 'Outils',
-    items: ['QGIS / PyQGIS', 'PostgreSQL / PostGIS', 'MapInfo & Spectrum Spatial Analyst', 'ArcGIS', 'QWC2 · Lizmap', 'FME'],
+    items: ['QGIS / PyQGIS', 'PostgreSQL / PostGIS', 'ArcGIS', 'MapInfo · Spectrum Spatial Analyst', 'FME', 'Python', 'QWC2 · Lizmap'],
   },
   {
-    group: 'Transmission',
-    items: ['Formateur SIG', 'Ambassadeur de l’espace (CNES)', 'Conférences & ateliers', 'Accompagnement au changement'],
+    group: 'Savoir-être',
+    items: ['Gestion de projet', 'Formateur', 'Curiosité', 'Force de proposition', 'Autonomie', 'Persévérance'],
   },
+]
+
+// Structures pour lesquelles j'ai travaillé
+export const trustedBy = [
+  { name: 'SDIS de la Côte-d’Or', logo: 'sdis21.webp' },
+  { name: 'SDIS du Doubs', logo: 'sdis25.webp' },
+  { name: 'Département de l’Isère', logo: 'isere.webp' },
+  { name: 'Irstea', logo: 'irstea.webp' },
+  { name: 'Agence d’urbanisme de la région grenobloise', logo: 'aurg.webp' },
+  { name: 'RemoCra', logo: 'remocra.webp' },
 ]
 
 // Lieux affichés sur la carte interactive
 export const places = [
-  { name: 'Dijon', coords: [47.322, 5.041], text: 'Base en France · formations UBE · missions en Bourgogne-Franche-Comté' },
+  { name: 'Dijon', coords: [47.322, 5.041], text: 'Base · SDIS de la Côte-d’Or · formations' },
+  { name: 'Besançon', coords: [47.238, 6.024], text: 'SDIS du Doubs' },
   { name: 'Auxerre', coords: [47.798, 3.567], text: 'Formations GRETA 89' },
-  { name: 'Besançon', coords: [47.238, 6.024], text: 'Conférences et interventions' },
+  { name: 'Grenoble', coords: [45.188, 5.724], text: 'Agence d’urbanisme · Département de l’Isère · Master' },
   { name: 'Paris', coords: [48.857, 2.352], text: 'Forums et rencontres professionnelles' },
+  { name: 'Toulouse', coords: [43.604, 1.444], text: 'CNES · Ambassadeurs du spatial' },
 ]
 
 export const gallery = [
+  { src: 'sdis-poste-commandement.webp', caption: 'Poste de commandement sapeurs-pompiers — cartographie opérationnelle' },
   { src: 'conference.webp', caption: 'Conférence — prise de parole sur la donnée et les territoires' },
+  { src: 'croquis-intervention.webp', caption: 'Présentation du métier de géomaticien, croquée en direct' },
   { src: 'carrefour-eau.webp', caption: 'Carrefour des gestions durables de l’eau — 5ᵉ édition' },
+  { src: 'msh-dijon-geobfc.webp', caption: 'Maison des sciences de l’homme de Dijon — pôle GEOBFC' },
+  { src: 'openstreetmap.webp', caption: 'OpenStreetMap — cartographie participative' },
+  { src: 'diplome-cnes.webp', caption: 'Diplôme des Ambassadeurs du spatial — CNES, 2023' },
   { src: 'bureau.webp', caption: 'Au quotidien : conception et administration de SIG' },
-  { src: 'terrain-defense.webp', caption: 'Cartographie opérationnelle sur le terrain' },
   { src: 'affiche-geointelligence.webp', caption: 'Géointelligence décisionnelle', position: 'top' },
 ]
 
 // Coordonnées : laissez une valeur vide ('') pour masquer une ligne.
 export const contact = {
-  email: '', // TODO : votre adresse e-mail
-  phone: '', // TODO : votre numéro
-  linkedin: '', // TODO : URL de votre profil LinkedIn
-  github: 'https://github.com/bathie18',
+  email: 'contact@expert-geomatique.com', // à confirmer
+  linkedin: '', // URL de votre profil LinkedIn
+  booking: 'https://cal.com/bn-kbrycg',
+  area: 'Dijon · Bourgogne-Franche-Comté — missions en France et à l’international',
+  photo: 'bathie-profil.webp',
 }

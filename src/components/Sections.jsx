@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  identity, stats, about, profiles, services, projects, projectCategories, projectsIntro,
-  experiences, skills, gallery, contact,
+  identity, stats, about, profiles, themes, services, catalogue, method, sectors,
+  projects, projectCategories, projectsIntro, experiences, education, skills,
+  trustedBy, gallery, contact,
 } from '../data/profile'
 import { Icon, Reveal, Counter, SectionHead, asset } from './ui'
 import InterventionMap from './InterventionMap'
@@ -18,11 +19,14 @@ export function Header({ theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20)
+      if (window.scrollY < 200) setActive('')
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => e.isIntersecting && setActive(e.target.id))
+      entries.forEach((e) => e.isIntersecting && window.scrollY > 200 && setActive(e.target.id))
     }, { rootMargin: '-45% 0px -50% 0px' })
     NAV.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el) })
     return () => { window.removeEventListener('scroll', onScroll); io.disconnect() }
@@ -84,7 +88,9 @@ export function Hero() {
           <Reveal as="p" className="hero-pitch" delay={240}>{identity.pitch}</Reveal>
           <Reveal className="hero-cta" delay={320}>
             <a href="#projets" className="btn btn-primary">Voir mes réalisations <Icon name="arrow" size={18} /></a>
-            <a href="#contact" className="btn btn-ghost">Me contacter</a>
+            <a href={contact.booking} target="_blank" rel="noreferrer" className="btn btn-ghost">
+              <Icon name="calendar" size={18} /> Prendre rendez-vous
+            </a>
           </Reveal>
           <Reveal as="ul" className="values" delay={400}>
             {identity.values.map((v) => <li key={v}><Icon name="check" size={16} />{v}</li>)}
@@ -125,7 +131,7 @@ export function About() {
           <blockquote>« {identity.motto} »</blockquote>
         </Reveal>
         <div>
-          <SectionHead kicker="À propos" title="Faire parler la donnée géographique pour mieux décider" />
+          <SectionHead kicker="À propos" title="Faire parler la donnée pour mieux décider" />
           {about.paragraphs.map((p, i) => <Reveal as="p" key={i} delay={i * 80} className="lead">{p}</Reveal>)}
           <Reveal as="ul" className="highlights" delay={200}>
             {about.highlights.map((h) => <li key={h}><Icon name="check" size={18} />{h}</li>)}
@@ -138,6 +144,7 @@ export function About() {
 
 /* ───────── Expertises ───────── */
 export function Expertise() {
+  const [openCat, setOpenCat] = useState(false)
   return (
     <section className="section section-alt" id="expertises">
       <div className="container">
@@ -153,14 +160,62 @@ export function Expertise() {
             </Reveal>
           ))}
         </div>
+
+        <h3 className="sub-title">Domaines d'expertise</h3>
+        <div className="themes">
+          {themes.map((t, i) => (
+            <Reveal key={t.title} className="theme" delay={(i % 4) * 70}>
+              <span className="theme-icon"><Icon name={t.icon} size={22} /></span>
+              <h4>{t.title}</h4>
+              <p>{t.text}</p>
+            </Reveal>
+          ))}
+        </div>
+
         <h3 className="sub-title">Mes prestations</h3>
         <div className="services">
           {services.map((s, i) => (
-            <Reveal key={s.title} className="service" delay={i * 100}>
+            <Reveal key={s.title} className="service" delay={i * 90}>
               <div className="service-icon"><Icon name={s.icon} size={26} /></div>
               <h4>{s.title}</h4>
               <p>{s.text}</p>
               <div className="tags">{s.items.map((t) => <span key={t}>{t}</span>)}</div>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className={`catalogue ${openCat ? 'is-open' : ''}`}>
+          <button className="catalogue-toggle" onClick={() => setOpenCat(!openCat)} aria-expanded={openCat}>
+            Catalogue détaillé des prestations <span>{openCat ? '−' : '+'}</span>
+          </button>
+          {openCat && (
+            <div className="catalogue-grid">
+              {catalogue.map((c) => (
+                <div key={c.group} className="catalogue-group">
+                  <h4>{c.group}</h4>
+                  <ul>{c.items.map((x) => <li key={x}>{x}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <h3 className="sub-title">Ma méthode</h3>
+        <ol className="method">
+          {method.map((m, i) => (
+            <Reveal as="li" key={m.step} delay={i * 90}>
+              <span className="method-num">{String(i + 1).padStart(2, '0')}</span>
+              <h4>{m.step}</h4>
+              <p>{m.text}</p>
+            </Reveal>
+          ))}
+        </ol>
+
+        <h3 className="sub-title">Secteurs d'intervention</h3>
+        <div className="sectors">
+          {sectors.map((s, i) => (
+            <Reveal key={s.title} className="sector" delay={i * 90}>
+              <h4>{s.title}</h4><p>{s.text}</p>
             </Reveal>
           ))}
         </div>
@@ -169,7 +224,7 @@ export function Expertise() {
   )
 }
 
-/* ───────── Projets ───────── */
+/* ───────── Réalisations ───────── */
 export function Projects() {
   const [cat, setCat] = useState('Tous')
   const list = useMemo(() => (cat === 'Tous' ? projects : projects.filter((p) => p.category === cat)), [cat])
@@ -185,16 +240,19 @@ export function Projects() {
         </div>
         <div className="projects">
           {list.map((p) => (
-            <article key={p.title} className="project">
-              <span className="project-cat">{p.category}</span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-              <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
-              {p.link && (
-                <a href={p.link} target="_blank" rel="noreferrer" className="project-link">
-                  Découvrir <Icon name="arrow" size={16} />
-                </a>
+            <article key={p.title} className={`project ${p.image ? 'has-image' : ''}`}>
+              {p.image && (
+                <div className={`project-media ${p.fit === 'contain' ? 'is-contain' : ''}`}>
+                  <img src={asset(p.image)} alt="" loading="lazy" />
+                </div>
               )}
+              <div className="project-body">
+                <span className="project-cat">{p.category}</span>
+                <h3>{p.title}</h3>
+                {p.meta && <p className="project-meta">{p.meta}</p>}
+                <p>{p.text}</p>
+                <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
+              </div>
             </article>
           ))}
         </div>
@@ -209,23 +267,41 @@ export function Journey() {
     <section className="section section-alt" id="parcours">
       <div className="container journey-grid">
         <div>
-          <SectionHead kicker="Parcours" title="Plus de dix ans au service des territoires" />
+          <SectionHead kicker="Parcours" title="Plus de treize ans au service des territoires" />
           <ol className="timeline">
             {experiences.map((e, i) => (
-              <Reveal as="li" key={e.title} delay={i * 70}>
-                <span className="t-period">{e.period}</span>
-                <h3>{e.title}</h3>
-                {e.org && <p className="t-org">{e.org}</p>}
+              <Reveal as="li" key={e.title + e.period} delay={i * 60}>
+                <div className="t-head">
+                  <div>
+                    <span className="t-period">{e.period}</span>
+                    <h3>{e.title}</h3>
+                    {e.org && <p className="t-org">{e.org}</p>}
+                  </div>
+                  {e.logo && <img className="t-logo" src={asset('logos/' + e.logo)} alt="" loading="lazy" />}
+                </div>
                 <p>{e.text}</p>
               </Reveal>
             ))}
           </ol>
+          <h3 className="sub-title small">Formation</h3>
+          <ul className="education">
+            {education.map((d) => (
+              <Reveal as="li" key={d.title}>
+                <div>
+                  <strong>{d.title}</strong>
+                  {d.detail && <span>{d.detail}</span>}
+                  <em>{d.place}</em>
+                </div>
+                {d.logo && <img src={asset('logos/' + d.logo)} alt="" loading="lazy" />}
+              </Reveal>
+            ))}
+          </ul>
         </div>
         <div>
           <SectionHead kicker="Compétences" title="Boîte à outils" />
           <div className="skills">
             {skills.map((g, i) => (
-              <Reveal key={g.group} className="skill-group" delay={i * 80}>
+              <Reveal key={g.group} className="skill-group" delay={i * 70}>
                 <h3>{g.group}</h3>
                 <div className="tags">{g.items.map((t) => <span key={t}>{t}</span>)}</div>
               </Reveal>
@@ -235,6 +311,16 @@ export function Journey() {
             <h3>Terrains d'intervention</h3>
             <InterventionMap />
           </Reveal>
+        </div>
+      </div>
+      <div className="container">
+        <h3 className="sub-title center">Ils m'ont fait confiance</h3>
+        <div className="logos">
+          {trustedBy.map((t) => (
+            <div className="logo-tile" key={t.name} title={t.name}>
+              <img src={asset('logos/' + t.logo)} alt={t.name} loading="lazy" />
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -260,7 +346,7 @@ export function Gallery() {
         <SectionHead kicker="En images" title="Sur le terrain, en salle, en conférence" />
         <div className="gallery">
           {gallery.map((g, i) => (
-            <Reveal key={g.src} delay={i * 60}>
+            <Reveal key={g.src} delay={(i % 3) * 60}>
               <button className="g-item" onClick={() => setIdx(i)} aria-label={`Agrandir : ${g.caption}`}>
                 <img src={asset(g.src)} alt={g.caption} loading="lazy" style={g.position ? { objectPosition: g.position } : undefined} />
                 <span>{g.caption}</span>
@@ -284,45 +370,63 @@ export function Gallery() {
 
 /* ───────── Contact ───────── */
 export function Contact() {
-  const rows = [
-    contact.email && { icon: 'mail', label: contact.email, href: `mailto:${contact.email}` },
-    contact.phone && { icon: 'phone', label: contact.phone, href: `tel:${contact.phone.replace(/\s/g, '')}` },
-    contact.linkedin && { icon: 'link', label: 'LinkedIn', href: contact.linkedin },
-    contact.github && { icon: 'github', label: 'GitHub', href: contact.github },
-      ].filter(Boolean)
-
-  const [form, setForm] = useState({ name: '', subject: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
+  const [sent, setSent] = useState(false)
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
   const send = (e) => {
     e.preventDefault()
-    const body = `${form.message}\n\n— ${form.name}`
+    const body = `${form.message}\n\n— ${form.name} (${form.email})`
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`
+    setSent(true)
   }
 
   return (
     <section className="section contact" id="contact">
       <div className="topo" aria-hidden="true" />
-      <div className="container contact-grid">
-        <div>
-          <SectionHead kicker="Contact" title="Un projet SIG, une donnée à valoriser, une formation ?"
-            text="Échangeons sur votre besoin : diagnostic, prototype démonstrateur ou accompagnement sur la durée." />
-          <ul className="contact-list">
-            {rows.map((r) => (
-              <li key={r.label}>
-                <a href={r.href} target={r.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
-                  <span className="c-icon"><Icon name={r.icon} /></span>{r.label}
+      <div className="container">
+        <SectionHead kicker="Contact" title="Un projet SIG, une donnée à valoriser, une formation ?"
+          text="Échangeons sur votre besoin : diagnostic, prototype démonstrateur ou accompagnement sur la durée." />
+        <div className="contact-grid">
+          <Reveal className="contact-card">
+            <img className="contact-photo" src={asset(contact.photo)} alt="Bathie Ndiaye" loading="lazy" />
+            <div className="contact-id">
+              <strong>Bathie Ndiaye</strong>
+              <span>{identity.title} · {identity.subtitle}</span>
+            </div>
+            <p className="contact-area"><Icon name="pin" size={18} />{contact.area}</p>
+            <div className="contact-actions">
+              {contact.booking && (
+                <a className="btn btn-primary" href={contact.booking} target="_blank" rel="noreferrer">
+                  <Icon name="calendar" size={18} /> Réserver un rendez-vous
                 </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        {contact.email && (
-          <Reveal as="form" className="contact-form" onSubmit={send}>
-            <label>Nom<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
-            <label>Objet<input required value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} /></label>
-            <label>Message<textarea required rows="5" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} /></label>
-            <button className="btn btn-primary" type="submit">Envoyer <Icon name="arrow" size={18} /></button>
+              )}
+              <div className="contact-icons">
+                {contact.email && (
+                  <a className="icon-btn" href={`mailto:${contact.email}`} aria-label="Envoyer un e-mail" title={contact.email}>
+                    <Icon name="mail" />
+                  </a>
+                )}
+                {contact.linkedin && (
+                  <a className="icon-btn" href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <Icon name="linkedin" />
+                  </a>
+                )}
+              </div>
+            </div>
           </Reveal>
-        )}
+
+          <Reveal as="form" className="contact-form" onSubmit={send} delay={120}>
+            <h3>Écrivez-moi</h3>
+            <div className="form-row">
+              <label>Nom<input required autoComplete="name" value={form.name} onChange={set('name')} /></label>
+              <label>E-mail<input required type="email" autoComplete="email" value={form.email} onChange={set('email')} /></label>
+            </div>
+            <label>Objet<input required value={form.subject} onChange={set('subject')} /></label>
+            <label>Message<textarea required rows="5" value={form.message} onChange={set('message')} /></label>
+            <button className="btn btn-primary" type="submit">Envoyer <Icon name="send" size={18} /></button>
+            {sent && <p className="form-note">Votre messagerie s'est ouverte avec le message prérempli. Il ne reste qu'à l'envoyer.</p>}
+          </Reveal>
+        </div>
       </div>
     </section>
   )
@@ -332,7 +436,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <span>© {new Date().getFullYear()} Bathie Ndiaye — {identity.title}, {identity.subtitle.toLowerCase()}</span>
+        <span>© {new Date().getFullYear()} Bathie Ndiaye — {identity.title}, {identity.subtitle}</span>
         <a href="#top">Haut de page ↑</a>
       </div>
     </footer>

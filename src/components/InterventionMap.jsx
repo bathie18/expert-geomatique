@@ -8,8 +8,9 @@ export default function InterventionMap() {
       <MapContainer bounds={places.map((p) => p.coords)} boundsOptions={{ padding: [30, 30] }} minZoom={2} scrollWheelZoom={false}
         style={{ height: '100%', width: '100%' }} attributionControl>
         <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          maxZoom={19}
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         />
         {places.map((p) => (
           <CircleMarker key={p.name} center={p.coords} radius={8}
