@@ -332,6 +332,13 @@ export const trustedBy = [
   { name: 'Département d’Eure-et-Loir', logo: 'cd28.webp' },
   { name: 'République du Sénégal', logo: 'senegal.webp' },
   { name: 'CEGIT', logo: 'cegit.webp' },
+  { name: 'Geo.RM — Aménagement & information géographique', logo: 'georm.webp' },
+  { name: 'ANAT — Agence nationale de l’aménagement du territoire (Sénégal)', logo: 'anat.webp' },
+  { name: 'BNSP — Brigade nationale des sapeurs-pompiers (Sénégal)', logo: 'bnsp.webp' },
+  { name: 'Police nationale du Sénégal', logo: 'police-senegal.webp' },
+  { name: 'Gendarmerie nationale du Sénégal', logo: 'gendarmerie-senegal.webp' },
+  { name: 'ASP — Agence d’assistance à la sécurité de proximité (Sénégal)', logo: 'asp-senegal.webp' },
+  { name: 'Forces armées sénégalaises', logo: 'armees-senegal.webp' },
 ]
 
 // Lieux affichés sur la carte interactive
