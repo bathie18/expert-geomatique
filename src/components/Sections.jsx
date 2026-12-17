@@ -503,6 +503,7 @@ export function Contact() {
             <button className="btn btn-primary" type="submit" disabled={status === 'sending'}>
               {status === 'sending' ? 'Envoi…' : 'Envoyer'} <Icon name="send" size={18} />
             </button>
+            <p className="form-legal">Vos données servent uniquement à répondre à votre demande. <Link to="/mentions-legales#confidentialite">Politique de confidentialité</Link></p>
             {status === 'sent' && <p className="form-note ok" role="status">Merci, votre message a bien été envoyé. Je vous réponds au plus vite.</p>}
             {status === 'error' && (
               <p className="form-note err" role="alert">
@@ -529,6 +530,8 @@ export function Footer() {
           <Link to="/sig-academie">SIG Académie</Link>
           <Link to="/parcours">Parcours</Link>
           <Link to="/#contact">Contact</Link>
+          <Link to="/mentions-legales">Mentions légales</Link>
+          <Link to="/conditions-generales-de-vente">CGV</Link>
           <button className="linklike" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Haut de page ↑</button>
         </nav>
       </div>

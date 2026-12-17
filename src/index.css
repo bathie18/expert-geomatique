@@ -493,3 +493,24 @@ button { font: inherit; cursor: pointer; }
 .seo-fallback h1 { color: var(--text); font-size: 2rem; }
 .seo-fallback h2 { color: var(--text); font-size: 1.2rem; margin-top: 1.5rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ── Qualiopi ── */
+.qualiopi { display: flex; align-items: center; gap: 1.4rem; margin: 0 0 2rem; padding: 1.2rem 1.4rem; border: 1px solid var(--line); border-radius: 20px; background: var(--card, rgba(255,255,255,.04)); }
+.qualiopi-logo { flex: 0 0 auto; background: #fff; border-radius: 14px; padding: .5rem .7rem; }
+.qualiopi-logo img { display: block; width: 260px; max-width: 100%; height: auto; }
+.qualiopi strong { display: block; margin-bottom: .3rem; }
+.qualiopi p { color: var(--muted); margin: 0; }
+.qualiopi a { color: var(--accent); }
+@media (max-width: 700px) { .qualiopi { flex-direction: column; align-items: flex-start; } }
+
+/* ── Pages légales ── */
+.legal-body { max-width: 860px; }
+.legal-block { margin-bottom: 1.6rem; }
+.legal-block h2 { font-size: 1.15rem; margin-bottom: .5rem; }
+.legal-block p { color: var(--muted); text-align: justify; margin: 0 0 .6rem; }
+.legal-part { font-size: 1.6rem; margin: 2.6rem 0 1.2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.legal-logo { display: inline-block; background: #fff; border-radius: 14px; padding: .5rem .8rem; margin: .4rem 0 1rem; }
+.legal-logo img { display: block; width: 300px; max-width: 100%; height: auto; }
+.legal-foot { color: var(--muted); }
+.legal-foot a, .form-legal a { color: var(--accent); }
+.form-legal { font-size: .82rem; color: var(--muted); margin: .7rem 0 0; }

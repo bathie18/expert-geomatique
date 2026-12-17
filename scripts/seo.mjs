@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { formations, academie } from '../src/data/academie.js'
 import { services, themes, projects } from '../src/data/profile.js'
+import { cae, legalSections, privacySections, cgv, cgvIntro, cloudflareToken } from '../src/data/legal.js'
 
 const SITE = 'https://expert-geomatique.fr'
 const DIST = 'dist'
@@ -55,7 +56,7 @@ const routes = [
 <h2>Domaines d'expertise</h2>${list(themes.map((t) => `${t.title} : ${t.text}`))}
 <h2>Prestations</h2>${list(services.map((s) => `${s.title} : ${s.text}`))}
 <h2>Réalisations</h2>${list(projects.map((p) => `${p.title} — ${p.text}`))}
-<p><a href="/demonstrateurs">Démonstrateurs</a> · <a href="/sig-academie">SIG Académie</a> · <a href="/parcours">Parcours</a> · Contact : contact@expert-geomatique.fr</p>`,
+<p><a href="/demonstrateurs">Démonstrateurs</a> · <a href="/sig-academie">SIG Académie</a> · <a href="/parcours">Parcours</a> · Contact : contact@expert-geomatique.fr · <a href="/mentions-legales">Mentions légales</a> · <a href="/conditions-generales-de-vente">CGV</a></p>`,
   },
   {
     path: '/demonstrateurs',
@@ -74,7 +75,7 @@ ${list(['Géocodage direct et inverse : Base Adresse Nationale (Géoplateforme I
   {
     path: '/sig-academie',
     title: 'SIG Académie — Formations SIG, QGIS, PostGIS, FME et analyse réseau | Expert Géomatique Conseils',
-    description: `Formations SIG pratiques : QGIS, analyse spatiale, bases de données PostGIS, WebSIG, FME, PyQGIS, routing et Network Analyst, géomarketing, géocodage, acculturation à la donnée. Intra ou inter, présentiel ou distanciel.`,
+    description: `Formations SIG pratiques : QGIS, analyse spatiale, bases de données PostGIS, WebSIG, FME, PyQGIS, routing et Network Analyst, géomarketing, géocodage, acculturation à la donnée. Intra ou inter, présentiel ou distanciel. Formations portées par la CAE Bourgogne, certifiée Qualiopi.`,
     priority: '0.9',
     jsonld: [{
       '@type': 'ItemList', name: 'SIG Académie — catalogue des formations', url: `${SITE}/sig-academie`,
@@ -100,9 +101,31 @@ ${formations.map((f) => `<h2>${esc(f.title)}</h2><p>Niveau : ${esc(f.level)} · 
     summary: `<h1>Parcours : plus de treize ans au service des territoires</h1>
 <p>Services d’incendie et de secours, conseil départemental, agence d’urbanisme, institut de recherche : un parcours construit sur le terrain.</p>`,
   },
+  {
+    path: '/mentions-legales',
+    title: 'Mentions légales et confidentialité — Expert Géomatique Conseils',
+    description: `Mentions légales du site expert-geomatique.fr : éditeur (${cae.name}), hébergement, activité de formation, propriété intellectuelle et politique de confidentialité.`,
+    priority: '0.3',
+    jsonld: [{ '@type': 'WebPage', name: 'Mentions légales et confidentialité', url: `${SITE}/mentions-legales`, publisher: { '@id': `${SITE}/#egc` } }],
+    summary: `<h1>Mentions légales et confidentialité</h1>
+${[...legalSections, ...privacySections].map((x) => `<h2>${esc(x.title)}</h2>${x.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('')}`).join('\n')}`,
+  },
+  {
+    path: '/conditions-generales-de-vente',
+    title: 'Conditions générales de vente — Expert Géomatique Conseils',
+    description: 'Conditions générales de vente de la CAE Bourgogne applicables aux prestations de conseil, de réalisation et de formation d’Expert Géomatique Conseils.',
+    priority: '0.3',
+    jsonld: [{ '@type': 'WebPage', name: 'Conditions générales de vente', url: `${SITE}/conditions-generales-de-vente`, publisher: { '@id': `${SITE}/#egc` } }],
+    summary: `<h1>Conditions générales de vente</h1><p>${esc(cgvIntro)}</p>
+${cgv.map((x) => `<h2>${esc(x.title)}</h2><p>${esc(x.text)}</p>`).join('\n')}`,
+  },
 ]
 
-const template = readFileSync(join(DIST, 'index.html'), 'utf8')
+// Statistiques de visites sans cookie (Cloudflare Web Analytics), si un jeton est défini
+const beacon = cloudflareToken
+  ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: cloudflareToken, spa: true })}'></script>\n  `
+  : ''
+const template = readFileSync(join(DIST, 'index.html'), 'utf8').replace('</head>', `  ${beacon}</head>`)
 
 for (const r of routes) {
   const url = `${SITE}${r.path === '/' ? '/' : r.path}`

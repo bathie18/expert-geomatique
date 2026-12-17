@@ -42,3 +42,8 @@ npm run build    # génère dist/
 ## Mise en ligne
 Settings → Pages → **Source : GitHub Actions**, domaine personnalisé `expert-geomatique.fr` (fichier `public/CNAME`).
 DNS (OVH) : 4 enregistrements A vers 185.199.108-111.153 et CNAME `www` → `bathie18.github.io.`
+
+## Pages légales et statistiques
+- `/mentions-legales` (avec politique de confidentialité) et `/conditions-generales-de-vente` : contenu dans `src/data/legal.js` (informations CAE Bourgogne, CGV des factures).
+- Bloc CAE Bourgogne / Qualiopi sur la SIG Académie (`public/images/logos/cae-qualiopi.webp`).
+- Statistiques Cloudflare Web Analytics : renseigner `cloudflareToken` dans `src/data/legal.js` ; le script est alors ajouté à toutes les pages au build.

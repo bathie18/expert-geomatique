@@ -6,6 +6,8 @@ import Home from './pages/Home'
 const Demos = lazy(() => import('./pages/Demos'))
 const Academie = lazy(() => import('./pages/Academie'))
 const Parcours = lazy(() => import('./pages/Parcours'))
+const MentionsLegales = lazy(() => import('./pages/Legal').then((m) => ({ default: m.MentionsLegales })))
+const CGV = lazy(() => import('./pages/Legal').then((m) => ({ default: m.CGV })))
 
 const initialTheme = () => {
   try {
@@ -21,6 +23,8 @@ const TITLES = {
   '/demonstrateurs': 'Démonstrateurs : géocodage BAN, itinéraires OSRM et isochrones Valhalla — Expert Géomatique Conseils',
   '/sig-academie': 'SIG Académie — Formations SIG, QGIS, PostGIS, FME et analyse réseau | Expert Géomatique Conseils',
   '/parcours': 'Parcours de Bathie Ndiaye — Ingénieur géomaticien, chef SIG et administrateur des données',
+  '/mentions-legales': 'Mentions légales et confidentialité — Expert Géomatique Conseils',
+  '/conditions-generales-de-vente': 'Conditions générales de vente — Expert Géomatique Conseils',
 }
 
 function ScrollManager() {
@@ -57,6 +61,8 @@ export default function App() {
             <Route path="/demonstrateurs" element={<Demos />} />
             <Route path="/sig-academie" element={<Academie />} />
             <Route path="/parcours" element={<Parcours />} />
+            <Route path="/mentions-legales" element={<MentionsLegales />} />
+            <Route path="/conditions-generales-de-vente" element={<CGV />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>
