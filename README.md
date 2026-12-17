@@ -21,6 +21,11 @@ Les démonstrateurs utilisent les serveurs publics (Géoplateforme IGN, OSMF, FO
 ≈ 1 requête/s pour OSRM, Valhalla et Nominatim. Les URL sont centralisées dans `src/lib/geoApi.js`
 pour basculer facilement vers vos propres instances.
 
+## Référencement
+Après chaque build, `scripts/seo.mjs` génère une page HTML par adresse (`sig-academie.html`, etc.) avec
+titre, description, URL canonique, résumé lisible sans JavaScript et données structurées schema.org,
+ainsi que `sitemap.xml`. Pour une nouvelle page, ajoutez-la dans ce script et dans `TITLES` (`src/App.jsx`).
+
 ## Mettre à jour le contenu
 Tout le contenu (textes, projets, parcours, compétences, lieux de la carte, galerie, coordonnées)
 se trouve dans **`src/data/profile.js`**. Les photos sont dans **`public/images/`** (format WebP).

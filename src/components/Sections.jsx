@@ -99,6 +99,7 @@ export function Hero() {
           <Reveal as="p" className="eyebrow"><Icon name="pin" size={16} /> {identity.location}</Reveal>
           <Reveal as="h1" delay={80}>
             {identity.firstName} <span className="accent">{identity.lastName}</span>
+            <span className="sr-only"> — Expert Géomatique Conseils, cabinet de conseil SIG, géodonnées et ingénierie territoriale</span>
           </Reveal>
           <Reveal as="p" className="hero-role" delay={160}><RotatingRole /></Reveal>
           <Reveal as="p" className="hero-pitch" delay={240}>{identity.pitch}</Reveal>

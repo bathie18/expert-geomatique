@@ -16,8 +16,16 @@ const initialTheme = () => {
 }
 
 /** Remonte en haut de page ou défile jusqu'à l'ancre à chaque navigation */
+const TITLES = {
+  '/': 'Expert Géomatique Conseils — Cabinet de conseil SIG, géodonnées et ingénierie territoriale',
+  '/demonstrateurs': 'Démonstrateurs : géocodage BAN, itinéraires OSRM et isochrones Valhalla — Expert Géomatique Conseils',
+  '/sig-academie': 'SIG Académie — Formations SIG, QGIS, PostGIS, FME et analyse réseau | Expert Géomatique Conseils',
+  '/parcours': 'Parcours de Bathie Ndiaye — Ingénieur géomaticien, chef SIG et administrateur des données',
+}
+
 function ScrollManager() {
   const { pathname, hash } = useLocation()
+  useEffect(() => { document.title = TITLES[pathname] ?? TITLES['/'] }, [pathname])
   useEffect(() => {
     if (!hash) { window.scrollTo(0, 0); return }
     let tries = 0
