@@ -19,7 +19,7 @@ export const cae = {
   phone: '03 80 73 11 81',
   email: 'contact@caebourgogne.fr',
   director: 'Naïma Da Costa Kohler, directrice',
-  nda: '262 10228121',
+  nda: '26210228121',
   web: 'https://caebourgogne.fr',
 }
 
@@ -35,14 +35,14 @@ export const legalSections = [
   {
     title: 'Activité de formation',
     paragraphs: [
-      `Les formations sont dispensées dans le cadre de la CAE Bourgogne, organisme de formation enregistré sous le numéro de déclaration d’activité ${cae.nda} auprès du préfet de région Bourgogne-Franche-Comté. Cet enregistrement ne vaut pas agrément de l’État.`,
+      `Certaines formations sont dispensées dans le cadre de la CAE Bourgogne, organisme de formation enregistré sous le numéro de déclaration d’activité ${cae.nda} auprès du préfet de région Bourgogne-Franche-Comté. Cet enregistrement ne vaut pas agrément de l’État.`,
       'La CAE Bourgogne est certifiée Qualiopi au titre des catégories d’actions suivantes : actions de formation et bilans de compétences.',
     ],
   },
   {
     title: 'Hébergement',
     paragraphs: [
-      'Site hébergé par GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — pages.github.com.',
+      'Hébergeur du site : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.',
       'Nom de domaine et messagerie : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France — ovhcloud.com.',
     ],
   },
@@ -50,7 +50,7 @@ export const legalSections = [
     title: 'Propriété intellectuelle',
     paragraphs: [
       'Les textes, photographies, logos et cartes de ce site sont la propriété d’Expert Géomatique Conseils ou de leurs auteurs respectifs. Toute reproduction ou réutilisation, totale ou partielle, sans autorisation écrite préalable est interdite.',
-      'Les logos présentés dans la rubrique « Ils m’ont fait confiance » appartiennent à leurs titulaires et illustrent des collaborations passées. Fonds de carte : © les contributeurs d’OpenStreetMap. Données d’adresses : Base Adresse Nationale (Géoplateforme IGN).',
+      'Les marques et logos de tiers présents sur le site restent la propriété de leurs titulaires.',
     ],
   },
 ]
@@ -73,7 +73,7 @@ export const privacySections = [
   {
     title: 'Services tiers utilisés par les démonstrateurs',
     paragraphs: [
-      'Les démonstrateurs interrogent des services publics : Géoplateforme IGN (Base Adresse Nationale), Nominatim et serveurs OSRM et Valhalla de FOSSGIS (OpenStreetMap). Les adresses ou points saisis leur sont envoyés pour obtenir le résultat ; ne saisissez pas d’informations personnelles sensibles.',
+      'Les démonstrateurs interrogent des services publics de géocodage et de calcul d’itinéraires fondés sur des données ouvertes. Les adresses ou points saisis leur sont transmis uniquement pour obtenir le résultat ; ne saisissez pas d’informations personnelles sensibles.',
     ],
   },
   {

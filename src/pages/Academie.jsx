@@ -64,8 +64,8 @@ export default function Academie() {
             <img src={asset('logos/cae-qualiopi.webp')} alt="CAE Bourgogne — certifiée Qualiopi, processus certifié, République française, au titre des actions de formation et des bilans de compétences" width="763" height="260" loading="lazy" />
           </div>
           <div>
-            <strong>Formations portées par la CAE Bourgogne, certifiée Qualiopi</strong>
-            <p>Les formations de la SIG Académie sont dispensées dans le cadre de la CAE Bourgogne, coopérative d’entrepreneurs-salariés certifiée Qualiopi au titre des actions de formation. <Link to="/mentions-legales">En savoir plus</Link></p>
+            <strong>SIG Académie d’Expert Géomatique Conseils</strong>
+            <p>La SIG Académie d’EGC propose des formations spécialisées en SIG, cartographie, gestion des données, automatisation des traitements et management territorial, dispensées dans le cadre de la CAE Bourgogne, coopérative d’entrepreneurs-salariés certifiée Qualiopi au titre des actions de formation.</p>
           </div>
         </Reveal>
 

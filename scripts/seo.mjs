@@ -75,7 +75,7 @@ ${list(['Géocodage direct et inverse : Base Adresse Nationale (Géoplateforme I
   {
     path: '/sig-academie',
     title: 'SIG Académie — Formations SIG, QGIS, PostGIS, FME et analyse réseau | Expert Géomatique Conseils',
-    description: `Formations SIG pratiques : QGIS, analyse spatiale, bases de données PostGIS, WebSIG, FME, PyQGIS, routing et Network Analyst, géomarketing, géocodage, acculturation à la donnée. Intra ou inter, présentiel ou distanciel. Formations portées par la CAE Bourgogne, certifiée Qualiopi.`,
+    description: `Formations SIG pratiques : QGIS, analyse spatiale, bases de données PostGIS, WebSIG, FME, PyQGIS, routing et Network Analyst, géomarketing, géocodage, acculturation à la donnée. Intra ou inter, présentiel ou distanciel. Formations dispensées dans le cadre de la CAE Bourgogne, certifiée Qualiopi.`,
     priority: '0.9',
     jsonld: [{
       '@type': 'ItemList', name: 'SIG Académie — catalogue des formations', url: `${SITE}/sig-academie`,
