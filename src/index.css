@@ -514,3 +514,11 @@ button { font: inherit; cursor: pointer; }
 .legal-foot { color: var(--muted); }
 .legal-foot a, .form-legal a { color: var(--accent); }
 .form-legal { font-size: .82rem; color: var(--muted); margin: .7rem 0 0; }
+
+/* ── Filtres SIG Académie : public + niveau ── */
+.academy-filters-wrap { margin-bottom: 2rem; display: grid; gap: .7rem; }
+.academy-filters-wrap .filters { margin-bottom: 0; }
+.filter-label { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); min-width: 4.5rem; }
+.filters-empty { color: var(--muted); }
+.filters-empty a, .formation-publics { color: var(--accent); }
+.formation-publics { font-size: .82rem; font-weight: 600; margin: -.2rem 0 .6rem; }

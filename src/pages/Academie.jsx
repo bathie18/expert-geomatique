@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon, Reveal, asset } from '../components/ui'
-import { academie, formations, levels } from '../data/academie'
+import { academie, formations, levels, publics } from '../data/academie'
+
+const publicsOf = (f) => f.publics ?? ['Professionnels et collectivités']
 import { contact } from '../data/profile'
 
 function FormationCard({ f }) {
@@ -15,6 +17,7 @@ function FormationCard({ f }) {
       </div>
       <h3>{f.title}</h3>
       <p className="formation-audience">{f.audience}</p>
+      {f.publics && <p className="formation-publics">{f.publics.join(' · ')}</p>}
       <div className="tags">{f.tools.map((t) => <span key={t}>{t}</span>)}</div>
       {open && (
         <div className="formation-details">
@@ -38,8 +41,11 @@ function FormationCard({ f }) {
 }
 
 export default function Academie() {
-  const [level, setLevel] = useState('Tous')
-  const list = useMemo(() => (level === 'Tous' ? formations : formations.filter((f) => f.level === level)), [level])
+  const [level, setLevel] = useState(levels[0])
+  const [audience, setAudience] = useState(publics[0])
+  const shownPublics = publics.filter((p, i) => i === 0 || formations.some((f) => publicsOf(f).includes(p)))
+  const list = useMemo(() => formations.filter((f) =>
+    (level === levels[0] || f.level === level) && (audience === publics[0] || publicsOf(f).includes(audience))), [level, audience])
   return (
     <section className="page">
       <div className="topo" aria-hidden="true" />
@@ -69,17 +75,28 @@ export default function Academie() {
           </div>
         </Reveal>
 
-        <div className="filters academy-filters" role="tablist" aria-label="Filtrer par niveau">
-          {levels.map((l) => (
-            <button key={l} role="tab" aria-selected={level === l} className={level === l ? 'is-active' : ''}
-              onClick={() => setLevel(l)}>{l}</button>
-          ))}
-          <span className="filters-count">{list.length} formation{list.length > 1 ? 's' : ''}</span>
+        <div className="academy-filters-wrap">
+          <div className="filters academy-filters" role="group" aria-label="Filtrer par public">
+            <span className="filter-label">Public</span>
+            {shownPublics.map((p) => (
+              <button key={p} aria-pressed={audience === p} className={audience === p ? 'is-active' : ''}
+                onClick={() => setAudience(p)}>{p}</button>
+            ))}
+          </div>
+          <div className="filters academy-filters" role="group" aria-label="Filtrer par niveau">
+            <span className="filter-label">Niveau</span>
+            {levels.map((l) => (
+              <button key={l} aria-pressed={level === l} className={level === l ? 'is-active' : ''}
+                onClick={() => setLevel(l)}>{l}</button>
+            ))}
+            <span className="filters-count">{list.length} formation{list.length > 1 ? 's' : ''}</span>
+          </div>
         </div>
 
         <div className="formations">
           {list.map((f) => <FormationCard key={f.id} f={f} />)}
         </div>
+        {list.length === 0 && <p className="filters-empty">Aucune formation ne correspond à ces critères : <Link to="/?sujet=Formation%20sur%20mesure#contact">demandez un programme sur mesure</Link>.</p>}
 
         <div className="demo-cta">
           <div>

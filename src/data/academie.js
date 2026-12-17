@@ -16,7 +16,9 @@ export const academie = {
   references: 'Formateur pour le GRETA 89, l’Université de Bourgogne (GEOFORUM) et l’ARNia (Bourgogne-Franche-Comté).',
 }
 
-export const levels = ['Tous', 'Découverte', 'Intermédiaire', 'Avancé', 'Décideurs']
+export const levels = ['Tous niveaux', 'Découverte', 'Intermédiaire', 'Avancé']
+// Publics : un filtre n'apparaît que lorsqu'au moins une formation le concerne
+export const publics = ['Tous publics', 'Professionnels et collectivités', 'Décideurs et élus', 'Écoles de commerce et IAE', 'Écoles doctorales', 'Chercheurs', 'Étudiants']
 
 export const formations = [
   {
@@ -179,7 +181,8 @@ export const formations = [
   {
     id: 'acculturation-donnee',
     title: 'Acculturation à la donnée pour élus et décideurs',
-    level: 'Décideurs',
+    level: 'Découverte',
+    publics: ['Décideurs et élus'],
     duration: '1 jour',
     audience: 'Élus, directeurs et cadres des collectivités et des organismes publics.',
     prerequisites: 'Aucun.',
